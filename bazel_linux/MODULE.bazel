@@ -1,0 +1,153 @@
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "rules_apple", version = "4.3.3")
+bazel_dep(name = "rules_cc", version = "0.2.16")
+bazel_dep(name = "rules_rust", version = "0.68.1")
+bazel_dep(name = "bazel_skylib", version = "1.9.0")
+bazel_dep(name = "abseil-cpp", version = "20260107.0", repo_name = "com_google_absl")
+
+# version of prebuilt protoc in com_github_protobuf_prebuilt must match this.
+bazel_dep(name = "protobuf", version = "33.4", repo_name = "com_google_protobuf")
+bazel_dep(name = "googletest", version = "1.17.0.bcr.2", repo_name = "com_google_googletest")
+bazel_dep(name = "boringssl", version = "0.20251124.0")
+
+git_repository = use_repo_rule("@bazel_tools//tools/build_defs/repo:git.bzl", "git_repository")
+
+git_repository(
+    name = "beto-core",
+    commit = "479289ef072b0880c0347d36937265e44f00f4ee",
+    patch_cmds = [
+        "grep -q '^load(\"@rules_cc//cc:defs.bzl\", \"cc_binary\", \"cc_library\")' BUILD || sed -i '1iload(\"@rules_cc//cc:defs.bzl\", \"cc_binary\", \"cc_library\")' BUILD",
+    ],
+    remote = "https://beto-core.googlesource.com/beto-core",
+)
+
+rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
+rust.toolchain(
+    edition = "2021",
+    versions = ["1.85.0"],
+)
+use_repo(rust, "rust_toolchains")
+
+register_toolchains("@rust_toolchains//:all")
+
+crate = use_extension(
+    "@rules_rust//crate_universe:extension.bzl",
+    "crate",
+)
+crate.from_cargo(
+    name = "crate_index",
+    cargo_lockfile = "@beto-core//:bazel_placeholder/Cargo.lock",
+    manifests = [
+        "@beto-core//:bazel_placeholder/Cargo.toml",
+    ],
+)
+use_repo(crate, "crate_index")
+
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+http_archive(
+    name = "com_google_ukey2",
+    strip_prefix = "ukey2-master",
+    urls = ["https://github.com/google/ukey2/archive/master.zip"],
+)
+
+http_archive(
+    name = "aappleby_smhasher",
+    build_file_content = """
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+package(default_visibility = ["//visibility:public"])
+cc_library(
+    name = "libmurmur3",
+    srcs = ["src/MurmurHash3.cpp"],
+    hdrs = ["src/MurmurHash3.h"],
+    copts = ["-Wno-implicit-fallthrough"],
+    licenses = ["unencumbered"],  # MurmurHash is explicity public-domain
+)""",
+    strip_prefix = "smhasher-master",
+    urls = ["https://github.com/aappleby/smhasher/archive/master.zip"],
+)
+
+http_archive(
+    name = "nlohmann_json",
+    build_file_content = """
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+cc_library(
+  name = "json",
+  hdrs = glob([
+    "include/nlohmann/**/*.hpp",
+  ]),
+  includes = ["include"],
+  visibility = ["//visibility:public"],
+  alwayslink = True,
+)""",
+    strip_prefix = "json-3.10.5",
+    urls = [
+        "https://github.com/nlohmann/json/archive/refs/tags/v3.10.5.tar.gz",
+    ],
+)
+
+# ----------------------------------------------
+# Nisaba: Script processing library from Google:
+# ----------------------------------------------
+# We depend on some of core C++ libraries from Nisaba and use the fresh code
+# from the HEAD. See
+#   https://github.com/google-research/nisaba
+http_archive(
+    name = "com_google_nisaba",
+    strip_prefix = "nisaba-main",
+    url = "https://github.com/google-research/nisaba/archive/refs/heads/main.zip",
+)
+
+# -------------------------------------------------------------------------
+# Protocol buffer matches (should be part of gmock and gtest, but not yet):
+#   https://github.com/inazarenko/protobuf-matchers
+http_archive(
+    name = "com_github_protobuf_matchers",
+    strip_prefix = "protobuf-matchers-master",
+    urls = ["https://github.com/inazarenko/protobuf-matchers/archive/refs/heads/master.zip"],
+)
+
+http_archive(
+    name = "com_github_protobuf_prebuilt",
+    build_file_content = """
+filegroup(
+    name = "protoc",
+    srcs = ["bin/protoc"],
+    visibility = ["//visibility:public"],
+)""",
+    urls = [
+        "https://github.com/protocolbuffers/protobuf/releases/download/v32.0/protoc-32.0-linux-x86_64.zip",
+    ],
+)
+
+# Create a repo that exposes system-installed sdbus-c++ and libsystemd to Bazel.
+#
+# Important portability note:
+# Avoid hardcoding distro-specific library directories (for example
+# /usr/lib/x86_64-linux-gnu vs /usr/lib64). Instead, link by soname and let the
+# system linker/search path resolve the actual shared object location.
+new_local_repository = use_repo_rule(
+    "@bazel_tools//tools/build_defs/repo:local.bzl",
+    "new_local_repository",
+)
+
+new_local_repository(
+    name = "sdbus_cpp",
+    path = "/usr",
+    build_file_content = """
+package(default_visibility = ["//visibility:public"])
+
+load("@rules_cc//cc:defs.bzl", "cc_library")
+cc_library(
+    name = "sdbus_cpp",
+    hdrs = glob(["include/sdbus-c++/**/*.h*"]),
+    includes = ["include"],
+    linkopts = ["-lsdbus-c++"],
+)
+
+cc_library(
+    name = "libsystemd",
+    linkopts = ["-lsystemd"],
+)
+""",
+)

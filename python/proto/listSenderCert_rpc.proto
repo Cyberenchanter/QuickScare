@@ -1,0 +1,14 @@
+syntax = "proto3";
+package nearby.sharing.proto;
+
+import "proto/rpc_resources.proto";
+
+option optimize_for = LITE_RUNTIME;
+
+
+message ListSenderCertificatesResponse {
+  string next_page_token = 1;
+  repeated SenderCertificate selected_contacts_certs = 2;
+  repeated SenderCertificate all_contacts_certs = 3;
+  repeated SenderCertificate self_share_certs = 4;
+}

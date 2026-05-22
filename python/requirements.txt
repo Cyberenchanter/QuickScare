@@ -1,0 +1,4 @@
+cryptography
+protobuf==6.31.1
+grpcio
+frida

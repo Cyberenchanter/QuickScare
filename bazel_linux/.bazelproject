@@ -1,0 +1,14 @@
+directories:
+  internal/platform/implementation/linux
+  internal/platform/implementation/windows
+  internal/platform/implementation/apple
+  sharing
+  connections
+  presence
+
+
+derive_targets_from_directories: true
+
+# Ensure external dependencies are indexed
+build_flags:
+  --keep_going
