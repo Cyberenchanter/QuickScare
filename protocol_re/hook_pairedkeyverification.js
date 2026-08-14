@@ -1,7 +1,6 @@
 
 /*
-
-USB:
+Usage:
 setprop arm64.memtag.process.com.google.android.gms.persistent off
 am force-stop com.google.android.gms
 frida -U -n com.google.android.gms.persistent -l hook_pairedkeyverification.js
@@ -22,17 +21,13 @@ Java.perform(function () {
         return hexStr;
     }
 
-  // State trackers for the current connection attempt
   var sigCheckCount = 0;
   var sigCheckPassed = false;
 
   // 1. Hook the Signature Verification (Gatekeeper 2)
-  // public final boolean c(List token, List signature, SharedCredential credential)
   MetadataCryptoHelper.c.overload('java.util.List', 'java.util.List', 'dmzn').implementation = function (token, signature, credential) {
     sigCheckCount++;
     console.log("\n[*] MetadataCryptoHelper.c() [Signature Check #" + sigCheckCount + "] Executing...");
-    
-    // Execute the actual signature check
     var result = this.c(token, signature, credential);
     console.log("    -> Verification Result: " + result);
 
@@ -54,7 +49,6 @@ Java.perform(function () {
     var isFailed = resultStr.indexOf("Failed") !== -1 || resultStr.indexOf("dmyv") !== -1;
     var isUnable = resultStr.indexOf("Unable") !== -1 || resultStr.indexOf("dmyx") !== -1;
 
-    // Log the Overall Status
     if (isSuccess) {
       console.log("  >> OVERALL STATUS : SUCCESS");
     } else if (isFailed) {
@@ -65,14 +59,9 @@ Java.perform(function () {
       console.log("  >> OVERALL STATUS : UNKNOWN");
     }
 
-    // Log the Signature Status
     console.log("  >> SIGNATURE CHECK: " + (sigCheckPassed ? "PASSED" : "FAILED") + " (Attempted " + sigCheckCount + " times)");
 
-    // 3. Deduce the Auth Token Hash Status!
-    // Based on the GMS logic: 
-    // - If Hash=TRUE and Sig=FALSE -> FAILED
-    // - If Hash=FALSE and Sig=TRUE -> UNABLE
-    // - If Hash=TRUE and Sig=TRUE -> SUCCESS
+    // 3. Deduce the Auth Token Hash Status
     var hashVerified = "UNKNOWN";
     
     if (isSuccess) {
@@ -104,7 +93,6 @@ Java.perform(function () {
         console.log("        -> Public Key : " + pubKeyHex);
         console.log("        -> Payload    : " + dataHex);
         
-        // Let's highlight the prefix in the payload for easy debugging
         if (dataHex !== "null" && dataHex.length >= 2) {
             var prefix = dataHex.substring(0, 2);
             var prefixName = (prefix === "01") ? "SENDER (0x01)" : (prefix === "02") ? "RECEIVER (0x02)" : "UNKNOWN";

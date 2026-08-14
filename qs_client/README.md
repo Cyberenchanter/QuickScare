@@ -32,13 +32,13 @@ sudo systemctl enable --now bluetooth
 sudo systemctl enable --now NetworkManager
 ```
 
-## Sender PoC
+## Sender Impersonation PoC
 
 ```sh
 bazel run //sharing/linux/poc:sender <path_to_payload>
 ```
 
-## Receiver PoC
+## Receiver Impersonation PoC
 
 ```sh
 bazel run //sharing/linux/poc:receiver
