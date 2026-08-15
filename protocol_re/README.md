@@ -1,51 +1,28 @@
-# QuickShare Python Tools
+# Protocol Analysis Module
 
-This folder contains scripts designed to analyze and modify QSCertificate exchange with Google.
+Python scripts that parse Quick Share (QS) Protocol Buffers messages into a human-readable format and
+implement the cryptographic operations related to QS identities. It covers both device-to-device
+structures (e.g. ['wire_format.proto'](proto/wire_format.proto)) and web traffic structures
+(e.g. ['rpc_resources.proto'](proto/rpc_resources.proto)).
 
-## Dependencies
+If you need to regenerate the bindings after editing a `.proto` file:
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. proto/*.proto
 ```
 
-If frida hooks are broken
-```sh
-rm -rf node_modules
-rm package.json
-rm package-lock.json
-npm install frida-java-bridge --save
-```
+## Usage
 
-## Device preperation
-A rooted arm64v8 device running at least Android 15 is required.
+Parse and decrypt a `ListPublicCertificates` response captured with the
+[`identity_tool`](../identity_tool/) module:
 
-- Install the GMS build 260235035 included with this release.
-- Obtain a root shell and launch frida server
-
-Note that frida server may crash due to GMS instability, running the following command in a ADB shell might help.
 ```sh
-setprop arm64.memtag.process.com.google.android.gms.persistent off
-am force-stop com.google.android.gms
-```
-
-## Intercept listPublicCertificate
-- Connect your device
-```sh
-python mitm_listPublicCert.py <hex_output>
-```
-- Open QuickShare, enter sender mode and wait for script output.
-```sh
-python parse_listPublicCertificatesResponse.py <hex_input>
+python parse_listPublicCertificatesResponse.py <hex_input_file>
 python decrypt_MetadataFields.py <parsed_folder>
 ```
 
-## Inject new certs via UpdateDevice
-- Customize the certificate payload in mitm_updateDevice.py
-- Connect your device
+Parse an `UpdateDevice` request:
+
 ```sh
-python mitm_updateDevice.py
+python parse_updateDeviceRequest.py <hex_input_file>
 ```
-- Open QuickShare, enter receiver mode and wait for script output.
-- Enable airplane mode on the device, then disconnect.

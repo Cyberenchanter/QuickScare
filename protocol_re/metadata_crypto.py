@@ -9,7 +9,10 @@ from cryptography.hazmat.backends import default_backend
 try:
     from proto.encrypted_metadata_pb2 import EncryptedMetadata
 except ImportError:
-    raise ImportError("Could not import generated proto files. Run: protoc --python_out=. metadata.proto")
+    raise ImportError(
+        "Could not import generated proto files. "
+        "Run: python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. proto/*.proto"
+    )
 
 
 class MetadataCryptoHelper:

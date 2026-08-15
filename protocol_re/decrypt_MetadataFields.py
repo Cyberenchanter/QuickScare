@@ -12,7 +12,7 @@ try:
     from proto.encrypted_metadata_pb2 import EncryptedMetadata
 except ImportError:
     print("Error: Could not import generated proto files.")
-    print("Run: protoc --python_out=. metadata.proto")
+    print("Run: python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. proto/*.proto")
     sys.exit(1)
 
 

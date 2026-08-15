@@ -1,10 +1,23 @@
-# QuickShare Impersonation PoC
+# Quick Scare
 
-This repository contains proof-of-concept tooling for our QuickShare impersonation attacks.
+This repository contains tooling for our QuickShare (QS) impersonation attacks.
 
-The project is split into two main parts:
+The toolkit is organized into three modules, each in its own directory:
 
-- `python/`: Python tools to interact with Google during the certificate exchange phase.
-- `bazel_linux/`: A custom Linux-based Nearby Sharing client implementation to handle the remaining protocol phases.
+- [`identity_tool/`](identity_tool/) — Frida-based tooling that captures and rewrites Quick Share's identity exchange traffic to the web API endpoints.
 
-Please refer to the README.md in the corresponding directory for further instructions.
+- [`qs_client/`](qs_client/) — A Linux-based Nearby Sharing client that implements our impersonation attacks.
+
+- [`protocol_re/`](protocol_re/) — Python scripts that parse Quick Share Protocol Buffers messages.
+
+## Dependencies
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r ../requirements.txt
+```
+
+## Usage
+Please refer to the `README.md` in each directory for setup and usage instructions.
+

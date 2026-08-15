@@ -1,0 +1,5719 @@
+{
+  "projectVersion": 2,
+  "files": [
+    "gms.apk"
+  ],
+  "treeExpansionsV2": [
+    "c:com.google.android.gms.nearby.sharing.provider.connections.ContactBookUpdater$DeviceContactsEnabledReceiver",
+    "p:com.google.android.gms.nearby.sharing.provider.impl.postprocess",
+    "c:com.google.android.gms.nearby.sharing.ContactFilter",
+    "c:com.google.android.gms.nearby.sharing.ModuleInitializer",
+    "p:com.google.android.nearby",
+    "p:com.google.protos",
+    "p:com.google.security",
+    "p:org",
+    "p:java"
+  ],
+  "codeData": {
+    "comments": [
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digu",
+          "shortId": "g:Ljava/lang/String;"
+        },
+        "comment": "The obfuscated Gaia ID of the account which created the certificate.",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digu",
+          "shortId": "h:Ljava/lang/String;"
+        },
+        "comment": "The name of the account which created the certificate.",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digu",
+          "shortId": "i:Ljava/lang/String;"
+        },
+        "comment": "The device\u0027s model name",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digx",
+          "shortId": "i:Lhqwk;"
+        },
+        "comment": "random14Bytes",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digx",
+          "shortId": "r:Ljava/lang/String;"
+        },
+        "comment": "Hash of icon",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzn",
+          "shortId": "a:Ljava/lang/String;"
+        },
+        "comment": "metadata.bleMAC, fallsback to publicCert.secretID",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzn",
+          "shortId": "c:Ljava/util/List;"
+        },
+        "comment": "a.k.a. secretKey",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dojh",
+          "shortId": "c:I"
+        },
+        "comment": "for_all_contact\u003d1, for_selected_contact\u003d2, for_self_share\u003d4",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjzb",
+          "shortId": "d:Lhqwk;"
+        },
+        "comment": "secret_key",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjzb",
+          "shortId": "e:Lhqwk;"
+        },
+        "comment": "public_key",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjzb",
+          "shortId": "i:Lhqwk;"
+        },
+        "comment": "metadata_encryption_key",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjzb",
+          "shortId": "j:Lhqwk;"
+        },
+        "comment": "encrypted_metadata_bytes",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjzb",
+          "shortId": "k:Lhqwk;"
+        },
+        "comment": "metadata_encryption_key_tag",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbi",
+          "shortId": "e:Lhqwk;"
+        },
+        "comment": "populated with fake MAC AABBCCDDEEFF",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "c:Lhqwk;"
+        },
+        "comment": "kinda like secretKey in the old protocol",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "f:Lhqwk;"
+        },
+        "comment": "Pretty self explanatory, len\u003d14",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "g:Lhpbn;"
+        },
+        "comment": "twoEd25519Keys, encrypted with a AES key stored in KeyStore, the private Ed25519 key can be extracted on devices with root access",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "k:Lhqwk;"
+        },
+        "comment": "V1 version of metadataEncryptionKey, fuck Google for renaming it, len\u003d16",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "l:J"
+        },
+        "comment": "SHA256ofKeySeedCrunchedIntoLong",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "n:J"
+        },
+        "comment": "currently \u003d2",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "e:Lhqwk;"
+        },
+        "comment": "AES-256-GCM(data\u003dmetadata, key\u003dV0MetadataKey, IV\u003dkeySeed)",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "f:Lhqwk;"
+        },
+        "comment": "Tags are SHA-256 hash of metadataKey as data while keySeed mixed with different strings being the key",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "j:I"
+        },
+        "comment": "\u003d1",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "k:Lhqwk;"
+        },
+        "comment": "Basically encrypted metadata V1 ready for broadcast\nThey are switching to Rust to encrypt it, but kept a Java version as backup\nAES-256-GCM(data\u003dmetadata, key\u003dV1IdentityToken, IV\u003dkeySeed)",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "l:Lhqwk;"
+        },
+        "comment": "V1 protocol has 3 hash tags for the metadataKey, but they all use keySeed for the key",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "p:Lhqwk;"
+        },
+        "comment": "V1 Metadata Key Tag 2",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "q:Lhqwk;"
+        },
+        "comment": "V1 Metadata Key Tag 3",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "r:J"
+        },
+        "comment": "currently \u003d2",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "s:Lhqwk;"
+        },
+        "comment": "Could be the same as encryptedMetadataV0?\nNot sure, encryption logic hidden behind Rust impl, use the same format as v1Broadcast though so it\u0027s highly likely",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dgar",
+          "shortId": "X()[B"
+        },
+        "comment": "SHA256(Build.SERIAL + randomLong)",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "p(JLhpbi;I)Landroid/util/Pair;"
+        },
+        "codeRef": {
+          "attachType": "INSN",
+          "index": 411
+        },
+        "comment": "2",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "q(I)I"
+        },
+        "codeRef": {
+          "attachType": "INSN",
+          "index": 20
+        },
+        "comment": "selfShare",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "q(I)I"
+        },
+        "codeRef": {
+          "attachType": "INSN",
+          "index": 24
+        },
+        "comment": "selectedContacts",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "q(I)I"
+        },
+        "codeRef": {
+          "attachType": "INSN",
+          "index": 26
+        },
+        "comment": "allContacts",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtn",
+          "shortId": "h(Landroid/accounts/Account;)Z"
+        },
+        "codeRef": {
+          "attachType": "INSN",
+          "index": 74
+        },
+        "comment": "((Long) a.f(31, \"sharing_certificates_timestamp_offset_minutes\", 120L).ms()).longValue();",
+        "style": "LINE"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtn",
+          "shortId": "h(Landroid/accounts/Account;)Z"
+        },
+        "codeRef": {
+          "attachType": "INSN",
+          "index": 111
+        },
+        "comment": "((Long) a.f(229, \"sharing_sender_certificates_expiration_timeout_days\", 7L).ms()).longValue();",
+        "style": "LINE"
+      }
+    ],
+    "renames": [
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "daul"
+        },
+        "newName": "BLEHelper"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dbai"
+        },
+        "newName": "NearbyConnectionsAPIs"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dbbq"
+        },
+        "newName": "Payload"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dbja"
+        },
+        "newName": "NearbyConnectionsBLEHelper"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dbjg"
+        },
+        "newName": "NearbyConnectionsBLEEndpointManager"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dbtb"
+        },
+        "newName": "NearbyConnectionsMediumsPCPManager"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dfow"
+        },
+        "newName": "NearbyConnectionServiceBinderImpl"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dfoy"
+        },
+        "newName": "NearbyConnectionService"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dfzq"
+        },
+        "newName": "BleAdvertiserInfo"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dgbh"
+        },
+        "newName": "NearbyConnectionsMediumsBLEHelper"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dhen"
+        },
+        "newName": "PresenceAnalyticsLogger"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dhjm"
+        },
+        "newName": "TidepoolIdentityManager"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dhjz"
+        },
+        "newName": "NearbyTidepoolIdentityProvider"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dhkd"
+        },
+        "newName": "NearbyCredentialUtils"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dhke"
+        },
+        "newName": "EncryptionUtils"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dibt"
+        },
+        "newName": "TidepoolGrpcClient"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dibu"
+        },
+        "newName": "NearbySharedCredentialHelper"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "diey"
+        },
+        "newName": "SaltyHashHelper"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "digu"
+        },
+        "newName": "NearbySharingMetadata"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "digx"
+        },
+        "newName": "quicksharePrivateCertificate"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "diha"
+        },
+        "newName": "NearbySharingPublicCertificate"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dihc"
+        },
+        "newName": "senderCert"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "djaq"
+        },
+        "newName": "someNearbySharingCommandCode"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "djar"
+        },
+        "newName": "someNSCommandCodeWrapper"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmtm"
+        },
+        "newName": "SaltedSenderCertificateId"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmtn"
+        },
+        "newName": "NearbySharingSenderCertificateManager"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmto"
+        },
+        "newName": "quickshareEncryptedMetadataKeyAdvertisement"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmtv"
+        },
+        "newName": "NearbySharingCertificateManager"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmtw"
+        },
+        "newName": "NearbySharingCertificateManagerWrapper"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmtx"
+        },
+        "newName": "NearbySharingShareTarget"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmty"
+        },
+        "newName": "quickshareEncryptedMetadataKeyWrapper"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmxp"
+        },
+        "newName": "NearbySharingAdvertisementDeserializer"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmxq"
+        },
+        "newName": "Advertisement"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmxy"
+        },
+        "newName": "CertificateMetadata"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmyo"
+        },
+        "newName": "DeviceMetadata"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmyp"
+        },
+        "newName": "EncryptedMetadataKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmyv"
+        },
+        "newName": "PairedKeyVerificationResultFailed"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmyw"
+        },
+        "newName": "PairedKeyVerificationResultSuccessful"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmyx"
+        },
+        "newName": "PairedKeyVerificationResultUnable"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmzn"
+        },
+        "newName": "SharedCredential"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmzw"
+        },
+        "newName": "BandWidthChanged"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmzx"
+        },
+        "newName": "Connected"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dmzy"
+        },
+        "newName": "ConnectionFailed"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnaa"
+        },
+        "newName": "PayloadReceived"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnab"
+        },
+        "newName": "TransferCanceled"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnac"
+        },
+        "newName": "TransferComplete"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnad"
+        },
+        "newName": "TransferFailed"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnaf"
+        },
+        "newName": "Transferring"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnag"
+        },
+        "newName": "EventBaseClass"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnbg"
+        },
+        "newName": "MetadataCryptoHelper"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnbi"
+        },
+        "newName": "PairedKeyAuthResult"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnbm"
+        },
+        "newName": "PairedKeyVerificationRunner"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnds"
+        },
+        "newName": "BroadcastController"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dndt"
+        },
+        "newName": "BroadcastOptions"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dndu"
+        },
+        "newName": "NearbyConnectionsBroadcastProvider"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnec"
+        },
+        "newName": "NearbyConnectionsBroadcastProviderImpl"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnej"
+        },
+        "newName": "BroadcastProviderOptions"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnel"
+        },
+        "newName": "ExtendedIdentityDataNull"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnen"
+        },
+        "newName": "ExtendedIdentityDataBase"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnep"
+        },
+        "newName": "BroadcastMode"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnkk"
+        },
+        "newName": "NearbySharingDiscovered"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnkq"
+        },
+        "newName": "NearbySharingDiscoveryScannerRetry"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnkr"
+        },
+        "newName": "NearbySharingDiscoveryScanner"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnkx"
+        },
+        "newName": "NearbySharingAdvertisementDecryptionHelper"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnkz"
+        },
+        "newName": "NearbySharingDiscovered2"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnla"
+        },
+        "newName": "NearbySharingDistanceChanged"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dnws"
+        },
+        "newName": "KeyStoreHelper"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "doiv"
+        },
+        "newName": "NearbySharingServiceGrpcProtobufClient"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dojh"
+        },
+        "newName": "quicksharePublicCertificateWrapper"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "dojj"
+        },
+        "newName": "NearbySharingServiceGrpcClient"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "doxg"
+        },
+        "newName": "HmacHelper"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "gwnx"
+        },
+        "newName": "KeySet"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "gxtt"
+        },
+        "newName": "ShaHelper"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hjqt"
+        },
+        "newName": "NearbySharedCredential"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hjvk"
+        },
+        "newName": "quickShareGrpcRequestEnums"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hjxc"
+        },
+        "newName": "ListPublicCertificatesRequestProto"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hjxd"
+        },
+        "newName": "ListPublicCertificatesResponseProto"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hjxg"
+        },
+        "newName": "ListSenderCertificatesRequestProto"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hjxh"
+        },
+        "newName": "listSenderCertificatesResponseProto"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hjza"
+        },
+        "newName": "NearbySharingDeviceProto"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hjzb"
+        },
+        "newName": "PublicCertificateProto"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hjzc"
+        },
+        "newName": "SenderCertProtobufItem"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hjze"
+        },
+        "newName": "UpdateDeviceRequestProto"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hjzf"
+        },
+        "newName": "UpdateDeviceResponseProto"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hpbi"
+        },
+        "newName": "NearbyCredentialMetadata"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hpbn"
+        },
+        "newName": "LocalCredentialPrivateKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hpbo"
+        },
+        "newName": "NearbyLocalCredential"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hpbq"
+        },
+        "newName": "NearbySharedCredentialInternal"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hqwk"
+        },
+        "newName": "ByteString"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hqxh"
+        },
+        "newName": "ExtensionRegistryLite"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hqxl"
+        },
+        "newName": "FieldMaskProto"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hqxw"
+        },
+        "newName": "someProtobufMessageBuilder"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hqyc"
+        },
+        "newName": "MessageLite"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hqyv"
+        },
+        "newName": "SomeRandomAccessList"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hqzo"
+        },
+        "newName": "LinkedHashMapWrapper"
+      },
+      {
+        "nodeRef": {
+          "refType": "CLASS",
+          "declClass": "hrau"
+        },
+        "newName": "TimeStampProto"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "com.google.android.gms.nearby.internal.connection.OnEndpointFoundParams",
+          "shortId": "a:Ljava/lang/String;"
+        },
+        "newName": "endpointId"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "com.google.android.gms.nearby.internal.connection.OnEndpointFoundParams",
+          "shortId": "b:Ljava/lang/String;"
+        },
+        "newName": "serviceId"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "com.google.android.gms.nearby.internal.connection.OnEndpointFoundParams",
+          "shortId": "c:Ljava/lang/String;"
+        },
+        "newName": "endpointName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "com.google.android.gms.nearby.internal.connection.OnEndpointFoundParams",
+          "shortId": "d:Landroid/bluetooth/BluetoothDevice;"
+        },
+        "newName": "bluetoothDevice"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "com.google.android.gms.nearby.internal.connection.OnEndpointFoundParams",
+          "shortId": "e:[B"
+        },
+        "newName": "endpointInfo"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "com.google.android.gms.nearby.internal.connection.StartAdvertisingParams",
+          "shortId": "d:Ljava/lang/String;"
+        },
+        "newName": "serviceID"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "com.google.android.gms.nearby.internal.connection.StartAdvertisingParams",
+          "shortId": "f:Lcom/google/android/gms/nearby/internal/connection/AdvertisingOptions;"
+        },
+        "newName": "advertisingOptions"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "com.google.android.gms.nearby.internal.connection.StartAdvertisingParams",
+          "shortId": "h:[B"
+        },
+        "newName": "endpointInfo"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "com.google.android.nearby.presence.rust.credential.V0BroadcastCredential",
+          "shortId": "identityToken:[B"
+        },
+        "newName": "metadataEncKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dfzq",
+          "shortId": "a:Ljava/lang/String;"
+        },
+        "newName": "serviceId"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dfzq",
+          "shortId": "b:I"
+        },
+        "newName": "powerLevel"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dfzq",
+          "shortId": "c:[B"
+        },
+        "newName": "advertisementData"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dfzq",
+          "shortId": "e:Z"
+        },
+        "newName": "allowGattConnection"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dhjz",
+          "shortId": "b:Ldibt;"
+        },
+        "newName": "grpcClient"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dhjz",
+          "shortId": "e:Ldhjm;"
+        },
+        "newName": "identityManager"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diey",
+          "shortId": "a:[B"
+        },
+        "newName": "saltLegacyLDT"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diey",
+          "shortId": "b:[B"
+        },
+        "newName": "saltLegacyMetaKeyVerificationHMAC"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diey",
+          "shortId": "c:[B"
+        },
+        "newName": "saltLegacyLDTPad"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diey",
+          "shortId": "d:[B"
+        },
+        "newName": "saltV0LDTSaltPad"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diey",
+          "shortId": "e:[B"
+        },
+        "newName": "saltMICShortIdentityToken"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diey",
+          "shortId": "f:[B"
+        },
+        "newName": "saltMICExtendedIdentityToken"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diey",
+          "shortId": "g:[B"
+        },
+        "newName": "saltSignatureSectionIdentityToken"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diey",
+          "shortId": "h:[B"
+        },
+        "newName": "saltGoogleNearby"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diey",
+          "shortId": "i:[B"
+        },
+        "newName": "saltV0LDT"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diey",
+          "shortId": "j:[B"
+        },
+        "newName": "saltV0IdentityToken"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digu",
+          "shortId": "c:Ljava/lang/String;"
+        },
+        "newName": "deviceName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digu",
+          "shortId": "d:Ljava/lang/String;"
+        },
+        "newName": "fullName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digu",
+          "shortId": "e:Ljava/lang/String;"
+        },
+        "newName": "iconUrl"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digu",
+          "shortId": "f:Lhqwk;"
+        },
+        "newName": "bluetoothMAC"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digu",
+          "shortId": "g:Ljava/lang/String;"
+        },
+        "newName": "obfuscatedGaiaId"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digu",
+          "shortId": "h:Ljava/lang/String;"
+        },
+        "newName": "accountName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digu",
+          "shortId": "i:Ljava/lang/String;"
+        },
+        "newName": "modelName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digu",
+          "shortId": "j:I"
+        },
+        "newName": "vendorID"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digu",
+          "shortId": "k:Ljava/lang/String;"
+        },
+        "newName": "iconToken"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digx",
+          "shortId": "c:Lhqwk;"
+        },
+        "newName": "secretID"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digx",
+          "shortId": "d:Ljava/lang/String;"
+        },
+        "newName": "keyStoreAlias"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digx",
+          "shortId": "e:Lhqwk;"
+        },
+        "newName": "secretKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digx",
+          "shortId": "f:J"
+        },
+        "newName": "startTime"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digx",
+          "shortId": "g:J"
+        },
+        "newName": "endTime"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digx",
+          "shortId": "h:Lhqym;"
+        },
+        "newName": "consumedSaltsList"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digx",
+          "shortId": "i:Lhqwk;"
+        },
+        "newName": "metadataEncryptionKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digx",
+          "shortId": "j:Ljava/lang/String;"
+        },
+        "newName": "deviceName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digx",
+          "shortId": "k:Ljava/lang/String;"
+        },
+        "newName": "fullName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digx",
+          "shortId": "l:Ljava/lang/String;"
+        },
+        "newName": "iconUrl"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digx",
+          "shortId": "m:Ljava/lang/String;"
+        },
+        "newName": "obfuscatedGaiaId"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digx",
+          "shortId": "n:Ljava/lang/String;"
+        },
+        "newName": "accountName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digx",
+          "shortId": "o:I"
+        },
+        "newName": "vendorID"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "digx",
+          "shortId": "r:Ljava/lang/String;"
+        },
+        "newName": "iconToken"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diha",
+          "shortId": "c:Lhqwk;"
+        },
+        "newName": "secretID"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diha",
+          "shortId": "d:Lhqwk;"
+        },
+        "newName": "secretKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diha",
+          "shortId": "e:Lhqwk;"
+        },
+        "newName": "publicKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diha",
+          "shortId": "f:J"
+        },
+        "newName": "startTime"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diha",
+          "shortId": "g:J"
+        },
+        "newName": "endTime"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diha",
+          "shortId": "h:Lhqwk;"
+        },
+        "newName": "metadataBytes"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diha",
+          "shortId": "i:Lhqwk;"
+        },
+        "newName": "metadataKeyTag"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diha",
+          "shortId": "j:Z"
+        },
+        "newName": "isSelfShare"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "diha",
+          "shortId": "k:Lhpbq;"
+        },
+        "newName": "sharedCredentialInternal"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dihc",
+          "shortId": "c:Lhqwk;"
+        },
+        "newName": "certID"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dihc",
+          "shortId": "d:J"
+        },
+        "newName": "notBefore"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dihc",
+          "shortId": "e:J"
+        },
+        "newName": "notAfter"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmto",
+          "shortId": "a:[B"
+        },
+        "newName": "someAccountID"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmto",
+          "shortId": "b:[B"
+        },
+        "newName": "IVSalt"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmto",
+          "shortId": "c:[B"
+        },
+        "newName": "encryptedMetadataKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmtv",
+          "shortId": "f:I"
+        },
+        "newName": "vendorID"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmtx",
+          "shortId": "a:Ldiha;"
+        },
+        "newName": "qsPublicCert"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmtx",
+          "shortId": "b:Ldigu;"
+        },
+        "newName": "qsMetadata"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmtx",
+          "shortId": "c:Z"
+        },
+        "newName": "isSelfShare"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmty",
+          "shortId": "a:[B"
+        },
+        "newName": "encryptedMetadataKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmty",
+          "shortId": "b:[B"
+        },
+        "newName": "IVSalt"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmxq",
+          "shortId": "a:I"
+        },
+        "newName": "version"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmxq",
+          "shortId": "b:Ldmyp;"
+        },
+        "newName": "encryptedMetadataKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmxq",
+          "shortId": "c:I"
+        },
+        "newName": "deviceType"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmxq",
+          "shortId": "d:Ljava/lang/String;"
+        },
+        "newName": "deviceName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmxq",
+          "shortId": "e:Ljava/util/List;"
+        },
+        "newName": "qrCodeAdvertisingToken"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmxq",
+          "shortId": "f:I"
+        },
+        "newName": "vendorId"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmxq",
+          "shortId": "g:Z"
+        },
+        "newName": "hasDeviceNameOrQRCode"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmxy",
+          "shortId": "a:Ljava/lang/String;"
+        },
+        "newName": "deviceName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmxy",
+          "shortId": "b:Ljava/lang/String;"
+        },
+        "newName": "fullName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmxy",
+          "shortId": "c:Landroid/net/Uri;"
+        },
+        "newName": "iconUrl"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmxy",
+          "shortId": "d:Ljava/util/List;"
+        },
+        "newName": "bluetoothMacAddress"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmxy",
+          "shortId": "e:Ljava/lang/String;"
+        },
+        "newName": "modelName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmxy",
+          "shortId": "f:I"
+        },
+        "newName": "vendorID"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmxy",
+          "shortId": "g:Ljava/lang/String;"
+        },
+        "newName": "accountName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmyo",
+          "shortId": "a:I"
+        },
+        "newName": "deviceType"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmyo",
+          "shortId": "b:Ljava/lang/String;"
+        },
+        "newName": "deviceName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmyo",
+          "shortId": "c:Z"
+        },
+        "newName": "isSelfShare"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmyo",
+          "shortId": "d:Z"
+        },
+        "newName": "isKnown"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmyo",
+          "shortId": "e:Ljava/util/List;"
+        },
+        "newName": "bleMACAddress"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmyo",
+          "shortId": "f:Z"
+        },
+        "newName": "matchesLocalQrCode"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmyo",
+          "shortId": "g:I"
+        },
+        "newName": "version"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmyo",
+          "shortId": "h:Ljava/lang/String;"
+        },
+        "newName": "displayName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmyo",
+          "shortId": "i:Ljava/lang/String;"
+        },
+        "newName": "modelName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmyo",
+          "shortId": "j:Landroid/net/Uri;"
+        },
+        "newName": "imageUri"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmyo",
+          "shortId": "k:I"
+        },
+        "newName": "vendorID"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmyp",
+          "shortId": "a:Ljava/util/List;"
+        },
+        "newName": "cipherText"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmyp",
+          "shortId": "b:Ljava/util/List;"
+        },
+        "newName": "salt"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzn",
+          "shortId": "a:Ljava/lang/String;"
+        },
+        "newName": "id"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzn",
+          "shortId": "b:Ljava/util/List;"
+        },
+        "newName": "publicKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzn",
+          "shortId": "c:Ljava/util/List;"
+        },
+        "newName": "authenticityKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzn",
+          "shortId": "d:Ldmxy;"
+        },
+        "newName": "certificateMetadata"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzn",
+          "shortId": "e:Z"
+        },
+        "newName": "hasSharedAccount"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzw",
+          "shortId": "a:I"
+        },
+        "newName": "quality"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzw",
+          "shortId": "b:I"
+        },
+        "newName": "connectionUpgradeStatus"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzw",
+          "shortId": "c:I"
+        },
+        "newName": "connectionMode"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzw",
+          "shortId": "d:I"
+        },
+        "newName": "connectionMedium"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzw",
+          "shortId": "e:I"
+        },
+        "newName": "mediumFrequency"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzw",
+          "shortId": "f:I"
+        },
+        "newName": "localStaFrequency"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzw",
+          "shortId": "g:I"
+        },
+        "newName": "remoteStaFrequency"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzw",
+          "shortId": "h:I"
+        },
+        "newName": "instantConnectionResult"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzx",
+          "shortId": "a:Ljava/util/List;"
+        },
+        "newName": "endpointInfo"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzx",
+          "shortId": "b:Ljava/util/List;"
+        },
+        "newName": "rawAuthenticationToken"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzx",
+          "shortId": "c:Ljava/lang/String;"
+        },
+        "newName": "authenticationDigits"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzx",
+          "shortId": "d:Z"
+        },
+        "newName": "isConnectionVerified"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dmzy",
+          "shortId": "a:I"
+        },
+        "newName": "reasonCode"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnaa",
+          "shortId": "a:Ldbbq;"
+        },
+        "newName": "payload"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnab",
+          "shortId": "a:J"
+        },
+        "newName": "payloadId"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnac",
+          "shortId": "a:J"
+        },
+        "newName": "payloadId"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnad",
+          "shortId": "a:J"
+        },
+        "newName": "payloadId"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnaf",
+          "shortId": "a:J"
+        },
+        "newName": "payloadId"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnaf",
+          "shortId": "b:J"
+        },
+        "newName": "bytesSent"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnaf",
+          "shortId": "c:J"
+        },
+        "newName": "bytesTotal"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnbi",
+          "shortId": "a:Ldmyy;"
+        },
+        "newName": "pairedKeyVerifyResult"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnbi",
+          "shortId": "b:Z"
+        },
+        "newName": "qrCodeMatched"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnds",
+          "shortId": "b:Ldndu;"
+        },
+        "newName": "nearbyConnectionsBroadcastProvider"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnds",
+          "shortId": "f:Ldndt;"
+        },
+        "newName": "currentBroadcastOptions"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dndt",
+          "shortId": "a:Ldnep;"
+        },
+        "newName": "mode"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dndt",
+          "shortId": "b:J"
+        },
+        "newName": "flowId"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dndt",
+          "shortId": "c:I"
+        },
+        "newName": "dataUsage"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dndt",
+          "shortId": "d:Z"
+        },
+        "newName": "requireBtAdvertise"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dndt",
+          "shortId": "e:Ljava/util/Set;"
+        },
+        "newName": "uwbSenderInfo"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dndt",
+          "shortId": "f:I"
+        },
+        "newName": "vendorId"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dndt",
+          "shortId": "g:Ldnen;"
+        },
+        "newName": "extendedIdentityData"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dndt",
+          "shortId": "h:Z"
+        },
+        "newName": "IdDataisNull"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dndt",
+          "shortId": "i:Z"
+        },
+        "newName": "IdDataNotNull"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnej",
+          "shortId": "a:I"
+        },
+        "newName": "powerLevel"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnej",
+          "shortId": "b:J"
+        },
+        "newName": "flowId"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnej",
+          "shortId": "c:Ljava/util/Set;"
+        },
+        "newName": "uwbSenderInfo"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnej",
+          "shortId": "d:Ljava/util/List;"
+        },
+        "newName": "advertisingMediums"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnej",
+          "shortId": "e:Ljava/util/List;"
+        },
+        "newName": "upgradeMediums"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnej",
+          "shortId": "f:Z"
+        },
+        "newName": "useStableIdentifiers"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnej",
+          "shortId": "g:Z"
+        },
+        "newName": "enableBleL2capListening"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnej",
+          "shortId": "h:Z"
+        },
+        "newName": "allowGattConnections"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnej",
+          "shortId": "i:Z"
+        },
+        "newName": "enableFastAdvertisement"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnej",
+          "shortId": "j:I"
+        },
+        "newName": "deviceType"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnej",
+          "shortId": "k:Z"
+        },
+        "newName": "allowBluetoothRadioToggling"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnej",
+          "shortId": "l:Z"
+        },
+        "newName": "allowWifiRadioToggling"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnep",
+          "shortId": "a:Ldnep;"
+        },
+        "newName": "FOREGROUND"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnep",
+          "shortId": "b:Ldnep;"
+        },
+        "newName": "MIDGROUND"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnep",
+          "shortId": "c:Ldnep;"
+        },
+        "newName": "BACKGROUND"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnep",
+          "shortId": "d:Ldnep;"
+        },
+        "newName": "SCREEN_OFF"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnep",
+          "shortId": "e:Ldnep;"
+        },
+        "newName": "SUSPENDED"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnep",
+          "shortId": "f:[Ldnep;"
+        },
+        "newName": "ALL_MODES_ARRAY"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnkk",
+          "shortId": "a:Ljava/lang/String;"
+        },
+        "newName": "endpointID"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnkk",
+          "shortId": "b:Ldmyo;"
+        },
+        "newName": "metadata"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnkk",
+          "shortId": "c:Ldmzn;"
+        },
+        "newName": "sharedCredential"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnkz",
+          "shortId": "a:Ljava/lang/String;"
+        },
+        "newName": "endpointId"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnkz",
+          "shortId": "b:Ljava/util/List;"
+        },
+        "newName": "endpointInfo"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnla",
+          "shortId": "a:Ljava/lang/String;"
+        },
+        "newName": "endpointId"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnla",
+          "shortId": "b:I"
+        },
+        "newName": "distance"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dnla",
+          "shortId": "c:Lcom/google/android/gms/nearby/sharing/RangingData;"
+        },
+        "newName": "rangingData"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dojh",
+          "shortId": "b:Lhqwk;"
+        },
+        "newName": "rawMetadataEncryptionKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "dojh",
+          "shortId": "c:I"
+        },
+        "newName": "visibilityFlag"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "doji",
+          "shortId": "b:Z"
+        },
+        "newName": "isSelectedContacts"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "doji",
+          "shortId": "c:Z"
+        },
+        "newName": "isSelfShare"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjqt",
+          "shortId": "b:J"
+        },
+        "newName": "credentialID"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjqt",
+          "shortId": "c:Lhqwk;"
+        },
+        "newName": "keySeed"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjqt",
+          "shortId": "d:J"
+        },
+        "newName": "startTime"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjqt",
+          "shortId": "e:J"
+        },
+        "newName": "endTIme"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjqt",
+          "shortId": "f:Lhqwk;"
+        },
+        "newName": "encryptedMetadataV0"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjqt",
+          "shortId": "g:Lhqwk;"
+        },
+        "newName": "metadataEncryptionKeyV0Tag"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjqt",
+          "shortId": "h:Lhqwk;"
+        },
+        "newName": "connectionSigningPublicKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjqt",
+          "shortId": "j:I"
+        },
+        "newName": "identity_type"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjqt",
+          "shortId": "k:Lhqwk;"
+        },
+        "newName": "v1BroadcastCredential"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjqt",
+          "shortId": "l:Lhqwk;"
+        },
+        "newName": "shortSaltIdentityTokenV1Tag"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjqt",
+          "shortId": "n:Ljava/lang/String;"
+        },
+        "newName": "signatureAlgorithm"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjqt",
+          "shortId": "o:Lhqwk;"
+        },
+        "newName": "extendedSaltIdentityTokenV1Tag"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjqt",
+          "shortId": "p:Lhqwk;"
+        },
+        "newName": "signatureSectionIdentityTokenV1Tag"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjqt",
+          "shortId": "q:J"
+        },
+        "newName": "credentialVersion"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjqt",
+          "shortId": "r:Lhqwk;"
+        },
+        "newName": "v0BroadcastCredential"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjxc",
+          "shortId": "b:Ljava/lang/String;"
+        },
+        "newName": "deviceName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjxc",
+          "shortId": "c:I"
+        },
+        "newName": "pageSize"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjxc",
+          "shortId": "d:Ljava/lang/String;"
+        },
+        "newName": "pageToken"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjxd",
+          "shortId": "c:Lhqyv;"
+        },
+        "newName": "publicCertsList"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjxg",
+          "shortId": "b:Ljava/lang/String;"
+        },
+        "newName": "deviceName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjxg",
+          "shortId": "c:I"
+        },
+        "newName": "pageSize"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjxg",
+          "shortId": "d:Ljava/lang/String;"
+        },
+        "newName": "pageToken"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjxh",
+          "shortId": "c:Lhqyv;"
+        },
+        "newName": "selectedContactsCerts"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjxh",
+          "shortId": "d:Lhqyv;"
+        },
+        "newName": "allContactsCerts"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjxh",
+          "shortId": "e:Lhqyv;"
+        },
+        "newName": "selfShareSenderCerts"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjza",
+          "shortId": "b:Ljava/lang/String;"
+        },
+        "newName": "name"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjza",
+          "shortId": "c:Ljava/lang/String;"
+        },
+        "newName": "display_name"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjza",
+          "shortId": "d:Lhqyv;"
+        },
+        "newName": "contactsList"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjza",
+          "shortId": "e:Lhqyv;"
+        },
+        "newName": "publicCertsList"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjza",
+          "shortId": "f:Lhqyv;"
+        },
+        "newName": "senderCertsList"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjzb",
+          "shortId": "c:Lhqwk;"
+        },
+        "newName": "secret_id"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjzb",
+          "shortId": "d:Lhqwk;"
+        },
+        "newName": "secret_key"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjzb",
+          "shortId": "e:Lhqwk;"
+        },
+        "newName": "public_key"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjzb",
+          "shortId": "f:Lhrau;"
+        },
+        "newName": "start_time"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjzb",
+          "shortId": "g:Lhrau;"
+        },
+        "newName": "end_time"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjzb",
+          "shortId": "h:Z"
+        },
+        "newName": "for_selected_contacts"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjzb",
+          "shortId": "i:Lhqwk;"
+        },
+        "newName": "encrypted_metadata_encryption_key"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjzb",
+          "shortId": "j:Lhqwk;"
+        },
+        "newName": "encrypted_metadata_bytes"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjzb",
+          "shortId": "k:Lhqwk;"
+        },
+        "newName": "metadata_encryption_key_tag"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjzb",
+          "shortId": "l:Z"
+        },
+        "newName": "for_self_share"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hjzb",
+          "shortId": "m:Lhjqt;"
+        },
+        "newName": "nearbySharedCredential"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbi",
+          "shortId": "c:I"
+        },
+        "newName": "deviceTypeEnum"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbi",
+          "shortId": "d:Ljava/lang/String;"
+        },
+        "newName": "deviceName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbi",
+          "shortId": "e:Lhqwk;"
+        },
+        "newName": "bleMAC"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbi",
+          "shortId": "f:I"
+        },
+        "newName": "visibilityMode"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbi",
+          "shortId": "g:Lhqwk;"
+        },
+        "newName": "credentialID"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbi",
+          "shortId": "h:Ljava/lang/String;"
+        },
+        "newName": "modelName"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbi",
+          "shortId": "i:Ljava/lang/String;"
+        },
+        "newName": "manufacturer"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbi",
+          "shortId": "j:Lhpbp;"
+        },
+        "newName": "appIdentifier"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbn",
+          "shortId": "b:Ljava/lang/String;"
+        },
+        "newName": "alias"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbn",
+          "shortId": "c:Lhqwk;"
+        },
+        "newName": "privateKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbn",
+          "shortId": "d:Lhqwk;"
+        },
+        "newName": "encryptedPrivateKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "c:Lhqwk;"
+        },
+        "newName": "keySeed"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "d:J"
+        },
+        "newName": "startTimeMillis"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "e:J"
+        },
+        "newName": "endTimeMillis"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "f:Lhqwk;"
+        },
+        "newName": "metadataEncryptionKeyV0"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "g:Lhpbn;"
+        },
+        "newName": "advertisementSigningKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "h:Lhpbn;"
+        },
+        "newName": "connectionSigningKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "i:I"
+        },
+        "newName": "identityType"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "j:Lhqzo;"
+        },
+        "newName": "consumedSalts"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "k:Lhqwk;"
+        },
+        "newName": "identityTokenV1"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "l:J"
+        },
+        "newName": "credentialID"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "m:Ljava/lang/String;"
+        },
+        "newName": "signatureVersion"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbo",
+          "shortId": "n:J"
+        },
+        "newName": "credentialVersion"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "b:Lhqwk;"
+        },
+        "newName": "keySeed"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "c:J"
+        },
+        "newName": "startTime"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "d:J"
+        },
+        "newName": "endTime"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "e:Lhqwk;"
+        },
+        "newName": "encryptedMetadataV0"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "f:Lhqwk;"
+        },
+        "newName": "metadataEncryptionKeyV0Tag"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "g:Lhqwk;"
+        },
+        "newName": "connectionSigningPublicKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "k:Lhqwk;"
+        },
+        "newName": "v1BroadcastCredential"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "l:Lhqwk;"
+        },
+        "newName": "shortSaltIdentityTokenV1Tag"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "m:J"
+        },
+        "newName": "credentialID"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "o:Ljava/lang/String;"
+        },
+        "newName": "signatureAlgorithm"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "p:Lhqwk;"
+        },
+        "newName": "extendedSaltIdentityTokenV1Tag"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "q:Lhqwk;"
+        },
+        "newName": "signatureSectionIdentityTokenV1Tag"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "r:J"
+        },
+        "newName": "credentialVersion"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hpbq",
+          "shortId": "s:Lhqwk;"
+        },
+        "newName": "v0BroadcastCredential"
+      },
+      {
+        "nodeRef": {
+          "refType": "FIELD",
+          "declClass": "hqwk",
+          "shortId": "d:Lhqwk;"
+        },
+        "newName": "emptyByteString"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "daul",
+          "shortId": "e(Landroid/bluetooth/le/AdvertisingSetParameters;Landroid/bluetooth/le/AdvertiseData;Landroid/bluetooth/le/AdvertiseData;Landroid/bluetooth/le/AdvertisingSetCallback;)Z"
+        },
+        "newName": "startAdvertisingSet"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dbai",
+          "shortId": "n([BLjava/lang/String;Ldbac;Lcom/google/android/gms/nearby/connection/AdvertisingOptions;)Lfdqw;"
+        },
+        "newName": "startAdvertising"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dbja",
+          "shortId": "a([BZ)Ldbja;"
+        },
+        "newName": "deSerialize"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dbja",
+          "shortId": "b(I[BLjava/lang/String;[BLjava/lang/String;Ldazm;ZZ)[B"
+        },
+        "newName": "serialize"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dfoy",
+          "shortId": "s(Lcom/google/android/gms/nearby/internal/connection/StartAdvertisingParams;)V"
+        },
+        "newName": "startAdvertising"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dfzq",
+          "shortId": "toString()Ljava/lang/String;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 0
+        },
+        "newName": "rxInstantConnectionAdv"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dfzq",
+          "shortId": "toString()Ljava/lang/String;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 65536
+        },
+        "newName": "fastAdvertisementServiceUuid"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dgad",
+          "shortId": "a()Ldges;"
+        },
+        "newName": "startBLEextendedAdvertising"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dgar",
+          "shortId": "X()[B"
+        },
+        "newName": "getDeviceToken"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dgbh",
+          "shortId": "c(II[B[B[BZZIZ[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 65537
+        },
+        "newName": "isFast2"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dgbh",
+          "shortId": "c(II[B[B[BZZIZ[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 262144
+        },
+        "newName": "version"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dgbh",
+          "shortId": "c(II[B[B[BZZIZ[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 327680
+        },
+        "newName": "socketVersion"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dgbh",
+          "shortId": "c(II[B[B[BZZIZ[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 393216
+        },
+        "newName": "serviceIdHash"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dgbh",
+          "shortId": "c(II[B[B[BZZIZ[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 458752
+        },
+        "newName": "advertisementData"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dgbh",
+          "shortId": "c(II[B[B[BZZIZ[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 524288
+        },
+        "newName": "deviceToken"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dgbh",
+          "shortId": "c(II[B[B[BZZIZ[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 589824
+        },
+        "newName": "isFastAdvertisement"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dgbh",
+          "shortId": "c(II[B[B[BZZIZ[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 655360
+        },
+        "newName": "useTxPower"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhjz",
+          "shortId": "b()Ljava/lang/String;"
+        },
+        "newName": "getProviderName"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhjz",
+          "shortId": "c()Ljava/util/List;"
+        },
+        "newName": "getBroadcastCredentials"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhjz",
+          "shortId": "d()Ljava/util/List;"
+        },
+        "newName": "getDiscoveryCredentials"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhjz",
+          "shortId": "e()V"
+        },
+        "newName": "clearAllCredentials"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhjz",
+          "shortId": "g()Lgpyc;"
+        },
+        "newName": "getDeviceAccountMap"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhjz",
+          "shortId": "h(Lcom/google/android/gms/nearby/presence/ServerSyncParam;)Lgwcv;"
+        },
+        "newName": "runServerSync"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhjz",
+          "shortId": "i()V"
+        },
+        "newName": "generateLocalCredentialsIfNeeded"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhjz",
+          "shortId": "j(I)I"
+        },
+        "newName": "downloadSharedCredentialsV0"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhjz",
+          "shortId": "k(II)V"
+        },
+        "newName": "logTelemetryEvent"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhjz",
+          "shortId": "l(I)Z"
+        },
+        "newName": "downloadSharedCredentialsV1"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "a(JJ)J"
+        },
+        "newName": "safeAdd"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "b(Lhpbo;Ljava/lang/String;)Lcom/google/android/gms/nearby/presence/identity/BroadcastCredential;"
+        },
+        "newName": "createBroadcastCredential"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "c(Lhpbq;Ljava/lang/String;)Lcom/google/android/gms/nearby/presence/identity/DiscoveryCredential;"
+        },
+        "newName": "createDiscoveryCredential"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "d(I)Ljava/lang/String;"
+        },
+        "newName": "getCredentialTriggerCauseName"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "e(Ljava/lang/String;)Ljavax/crypto/SecretKey;"
+        },
+        "newName": "getHardwareSecretKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "f(Lgpxq;Lgpxq;)Z"
+        },
+        "newName": "isAccountListsDifferent"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "g(Lhpbo;Lgpxq;)Z"
+        },
+        "newName": "isCredentialInSharedList"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "h(Lgpxq;Lgpyc;)Z"
+        },
+        "newName": "hasMissingAccountsInMap"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "i(Lgpxq;Lgpxq;)Z"
+        },
+        "newName": "hasMissingAccountsInList"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "j(Lhpbo;)Z"
+        },
+        "newName": "isCredentialNotExpired"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "k(Lhpbo;)Z"
+        },
+        "newName": "isCredentialExpired"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "l(Lhpbo;)Z"
+        },
+        "newName": "isCredentialValid"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "n(Lhpbo;)[B"
+        },
+        "newName": "decryptLocalEd25519PrivateKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "o(I)I"
+        },
+        "newName": "mapIdentityTypeToPresenceIdentityType"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "p(JLhpbi;I)Landroid/util/Pair;"
+        },
+        "newName": "createNearbyCredentialPair"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "q(I)I"
+        },
+        "newName": "mapVisibilityToPresenceType"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhkd",
+          "shortId": "r(Lhpbo;Lgwnx;Lhpbi;)Lhpbq;"
+        },
+        "newName": "convertLocalCredentialToShared"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "a([B)J"
+        },
+        "newName": "bytesToLongId"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "b([B[B[B)Ldhhw;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 524288
+        },
+        "newName": "data"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "b([B[B[B)Ldhhw;"
+        },
+        "newName": "encryptAesCtr"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "b([B[B[B)Ldhhw;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 589824
+        },
+        "newName": "key"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "b([B[B[B)Ldhhw;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 655360
+        },
+        "newName": "ivSeed"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "c()Lhqwk;"
+        },
+        "newName": "generateRandom16"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "d(Ljava/lang/String;)Ljavax/crypto/SecretKey;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 393216
+        },
+        "newName": "alias"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "d(Ljava/lang/String;)Ljavax/crypto/SecretKey;"
+        },
+        "newName": "generateKeystoreAESKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "e([B[B)[B"
+        },
+        "newName": "generateExtendedSaltIdentityTokenV1Tag"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "f([B[B)[B"
+        },
+        "newName": "generateShortSaltIdentityTokenV1Tag"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "g([B[B)[B"
+        },
+        "newName": "generateV0IdentityTokenTag"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "h([B[B[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 262144
+        },
+        "newName": "cipherText"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "h([B[B[B)[B"
+        },
+        "newName": "decryptAesGcm"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "h([B[B[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 327680
+        },
+        "newName": "keySeed"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "h([B[B[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 393216
+        },
+        "newName": "ivSeed"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "i(Ljavax/crypto/SecretKey;[B)[B"
+        },
+        "newName": "decryptAesGcmWithKeyStore12bOnly"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "j([B[B[B)[B"
+        },
+        "newName": "encryptAesGcm"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "j([B[B[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 327680
+        },
+        "newName": "plainText"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "j([B[B[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 393216
+        },
+        "newName": "keySeed"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "j([B[B[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 458752
+        },
+        "newName": "ivSeed"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "k([B)[B"
+        },
+        "newName": "sha256"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "l(I)[B"
+        },
+        "newName": "generateRandom"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "m(Ljavax/crypto/SecretKey;Lgwnx;)[B"
+        },
+        "newName": "encryptAesGcmWithKeyStoreForKeySet"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhke",
+          "shortId": "n([BI)[B"
+        },
+        "newName": "hkdfExpandWith0Salt"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhmd",
+          "shortId": "b()Ljava/lang/String;"
+        },
+        "newName": "getProviderName"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhmd",
+          "shortId": "c()Ljava/util/List;"
+        },
+        "newName": "getBroadcastCredentials"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhmd",
+          "shortId": "d()Ljava/util/List;"
+        },
+        "newName": "getDiscoveryCredentials"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dhmd",
+          "shortId": "e()V"
+        },
+        "newName": "clearAllCredentials"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "diey",
+          "shortId": "a([B[B)[B"
+        },
+        "newName": "sha2561Key2Data"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "diey",
+          "shortId": "b([B[BI)[B"
+        },
+        "newName": "shaToFixedLength0Padding"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "diey",
+          "shortId": "c([B[BI)[B"
+        },
+        "newName": "shaToFixedLengthGoogleNearby"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "diey",
+          "shortId": "d([B)[B"
+        },
+        "newName": "shaToFixedLengthV0IdentityToken"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "diey",
+          "shortId": "e([B)[B"
+        },
+        "newName": "shaToFixedLengthV0LDTKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtn",
+          "shortId": "a(Landroid/accounts/Account;Ljava/lang/String;)Ldihd;"
+        },
+        "newName": "readCert"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtn",
+          "shortId": "b([B)Ldmtm;"
+        },
+        "newName": "saltSenderCertificateId"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtn",
+          "shortId": "c(Ldjar;)V"
+        },
+        "newName": "refreshRemoteSenderCerts"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtn",
+          "shortId": "d(Ljava/lang/Runnable;)V"
+        },
+        "newName": "runSomeRunnable"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtn",
+          "shortId": "e(Landroid/accounts/Account;Ldjar;)Z"
+        },
+        "newName": "downloadRemoteSenderCerts"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtn",
+          "shortId": "f(Landroid/accounts/Account;Ldjar;)Z"
+        },
+        "newName": "uploadSelfSenderCerts"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtn",
+          "shortId": "g(Ldjar;)V"
+        },
+        "newName": "forceSyncSenderCerts"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtn",
+          "shortId": "h(Landroid/accounts/Account;)Z"
+        },
+        "newName": "refreshPrivateSenderCerts"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtn",
+          "shortId": "i(Landroid/accounts/Account;Ljava/util/List;Ljava/lang/String;)Z"
+        },
+        "newName": "saveCertToDisk"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtn",
+          "shortId": "j()[B"
+        },
+        "newName": "generate8byteRandom"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtn",
+          "shortId": "k(J)J"
+        },
+        "newName": "plus30MinuteSafe"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtn",
+          "shortId": "l(Ldihc;)Z"
+        },
+        "newName": "certHasValidStructButExpired"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "B([B[B[B)Z"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 458752
+        },
+        "newName": "signature"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "C([B[B[B)[B"
+        },
+        "newName": "decryptMetadata"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "D([B[B[B)[B"
+        },
+        "newName": "encryptMetadata"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "E(I)[B"
+        },
+        "newName": "generateRandom"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "F([B)[B"
+        },
+        "newName": "SHA256Hash"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "I([B[B[B[B)[B"
+        },
+        "newName": "decryptAndVerifyMetadataKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "I([B[B[B[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 262144
+        },
+        "newName": "encryptedMetadataKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "I([B[B[B[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 327680
+        },
+        "newName": "secretKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "I([B[B[B[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 393216
+        },
+        "newName": "IVSalt"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "I([B[B[B[B)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 458752
+        },
+        "newName": "metadataKeyTag"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "J(Ldjar;)V"
+        },
+        "newName": "runCertificateSync"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "K(JJ)J"
+        },
+        "newName": "safePlusWithoutOverflow"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "L(Ldigx;)Ldiha;"
+        },
+        "newName": "convertPrivateCertToPublic"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "L(Ldigx;)Ldiha;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 65542
+        },
+        "newName": "encryptedMetadata"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "O(Landroid/accounts/Account;)Ljava/io/File;"
+        },
+        "newName": "getNearbySharingPublicCertificateBook"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "V([B)[B"
+        },
+        "newName": "hmacSHA256With16ByteZeroKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "W([BI)[B"
+        },
+        "newName": "HmacSHA256WithZeroKeyIntoTargetLength"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "W([BI)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 65536
+        },
+        "newName": "input"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "W([BI)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 131072
+        },
+        "newName": "targetLength"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "b(Ldjar;)Ldigx;"
+        },
+        "newName": "loadValidPrivateCert"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "d(Ldjar;)Ldigx;"
+        },
+        "newName": "loadValidPrivateCertificate"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "g([B[B)Ldmtx;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 917504
+        },
+        "newName": "encryptedMetadataKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "g([B[B)Ldmtx;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 983040
+        },
+        "newName": "IVSalt"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "g([B[B)Ldmtx;"
+        },
+        "newName": "matchPublicCertAndTryDecrypt"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "i([B[B[B)Ldmty;"
+        },
+        "newName": "encryptMetadataKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "i([B[B[B)Ldmty;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 262144
+        },
+        "newName": "input"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "i([B[B[B)Ldmty;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 327680
+        },
+        "newName": "key"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "i([B[B[B)Ldmty;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 393216
+        },
+        "newName": "IVSalt"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "j(Landroid/accounts/Account;Ljava/lang/String;)Ljava/io/File;"
+        },
+        "newName": "getCertificateBookAsFile"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "l(Ljava/lang/String;J)Ljava/security/cert/X509Certificate;"
+        },
+        "newName": "keyStoreGenerateKeyIfNeeded"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "l(Ljava/lang/String;J)Ljava/security/cert/X509Certificate;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 589824
+        },
+        "newName": "notBefore"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "m(Ljava/lang/String;JLdnws;)Ljava/security/cert/X509Certificate;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 262144
+        },
+        "newName": "alias"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "m(Ljava/lang/String;JLdnws;)Ljava/security/cert/X509Certificate;"
+        },
+        "newName": "keyStoreGeneratePublicCertificateKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "m(Ljava/lang/String;JLdnws;)Ljava/security/cert/X509Certificate;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 327680
+        },
+        "newName": "notBefore"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "n(Ljava/io/File;)Ljava/util/List;"
+        },
+        "newName": "readCertificateListFromFile"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtv",
+          "shortId": "o(Landroid/accounts/Account;Ljava/lang/String;)Ljava/util/List;"
+        },
+        "newName": "readCertificateBookAsList"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtw",
+          "shortId": "a()I"
+        },
+        "newName": "getVendorID"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtw",
+          "shortId": "c(Ldjar;)V"
+        },
+        "newName": "runCertSync"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmtw",
+          "shortId": "d()Ldmtv;"
+        },
+        "newName": "getNearbySharingCertificateManager"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmxp",
+          "shortId": "a([B)Ldmxq;"
+        },
+        "newName": "deserialize"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmxq",
+          "shortId": "\u003cinit\u003e(ILdmyp;ILjava/lang/String;Ljava/util/List;I)V"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 131072
+        },
+        "newName": "version"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmxq",
+          "shortId": "\u003cinit\u003e(ILdmyp;ILjava/lang/String;Ljava/util/List;I)V"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 262144
+        },
+        "newName": "deviceType"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmxq",
+          "shortId": "\u003cinit\u003e(ILdmyp;ILjava/lang/String;Ljava/util/List;I)V"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 327680
+        },
+        "newName": "deviceName"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmxq",
+          "shortId": "\u003cinit\u003e(ILdmyp;ILjava/lang/String;Ljava/util/List;I)V"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 393216
+        },
+        "newName": "qrCodeToken"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dmxq",
+          "shortId": "\u003cinit\u003e(ILdmyp;ILjava/lang/String;Ljava/util/List;I)V"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 458752
+        },
+        "newName": "vendorID"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dnbg",
+          "shortId": "a()Ldmyp;"
+        },
+        "newName": "getEncryptedMetadataKey"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dnbg",
+          "shortId": "b(Ldmyp;)Ldmzn;"
+        },
+        "newName": "getSharedCredential"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dnbm",
+          "shortId": "a(Ljava/util/List;Linxe;)Ljava/lang/Object;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 65539
+        },
+        "newName": "pairedKeyVerificationResult"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dnbm",
+          "shortId": "a(Ljava/util/List;Linxe;)Ljava/lang/Object;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 393224
+        },
+        "newName": "isAuthTokenHashVerified"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dnbm",
+          "shortId": "a(Ljava/util/List;Linxe;)Ljava/lang/Object;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 720902
+        },
+        "newName": "isSignatureVerified"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dnds",
+          "shortId": "g()I"
+        },
+        "newName": "getDeviceType"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dnds",
+          "shortId": "h(Ldndt;)Ldnej;"
+        },
+        "newName": "buildBroadcastProviderOptions"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dnds",
+          "shortId": "j(ILdndt;)[B"
+        },
+        "newName": "buildAdvertisement"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dnds",
+          "shortId": "j(ILdndt;)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 589824
+        },
+        "newName": "deviceType"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dnec",
+          "shortId": "a([BLdnej;Linxe;)Ljava/lang/Object;"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 655360
+        },
+        "newName": "endpointInfo"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dnec",
+          "shortId": "a([BLdnej;Linxe;)Ljava/lang/Object;"
+        },
+        "newName": "startAdvertisement"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dnen",
+          "shortId": "b()Ljava/lang/String;"
+        },
+        "newName": "getDeviceName"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dnen",
+          "shortId": "c()Ljava/util/List;"
+        },
+        "newName": "getQRToken"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dnws",
+          "shortId": "a(Ljava/lang/String;)Ljava/security/cert/Certificate;"
+        },
+        "newName": "tryKeyStoreGetCert"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dnws",
+          "shortId": "b(Ljava/lang/String;)V"
+        },
+        "newName": "tryKeyStoreDeleteEntry"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dnws",
+          "shortId": "c()Ljava/security/KeyStore;"
+        },
+        "newName": "getKeyStore"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "doiv",
+          "shortId": "a(Lbdvk;Lhjwj;J)Lhjwl;"
+        },
+        "newName": "CheckContactsReachability"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "doiv",
+          "shortId": "b(Lbdvk;Lhjxa;J)Lhjxb;"
+        },
+        "newName": "ListMyDevices"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "doiv",
+          "shortId": "c(Lbdvk;Lhjxc;J)Lhjxd;"
+        },
+        "newName": "ListPublicCertificates"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "doiv",
+          "shortId": "d(Lbdvk;Lhjxe;J)Lhjxf;"
+        },
+        "newName": "ListReachablePhoneNumbers"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "doiv",
+          "shortId": "e(Lbdvk;Lhjxg;J)Lhjxh;"
+        },
+        "newName": "ListSenderCertificates"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "doiv",
+          "shortId": "f(Lbdvk;Lhjze;J)Lhjzf;"
+        },
+        "newName": "UpdateDevice"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dojj",
+          "shortId": "A(Landroid/accounts/Account;)Lhqxw;"
+        },
+        "newName": "buildInitialUpdateDeviceMessage"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dojj",
+          "shortId": "c(Landroid/accounts/Account;Ldjar;)Ldasb;"
+        },
+        "newName": "listPublicCertificates"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dojj",
+          "shortId": "d(Landroid/accounts/Account;Ldjar;)Ldasb;"
+        },
+        "newName": "listSenderCertificates"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dojj",
+          "shortId": "g(Landroid/accounts/Account;Ldiia;Ljava/util/List;Ldjar;)Ldasb;"
+        },
+        "newName": "uploadContactsAndCerts2"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dojj",
+          "shortId": "h(Landroid/accounts/Account;Ljava/util/List;Ldjar;)Ldasb;"
+        },
+        "newName": "uploadSelfSenderCert2"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dojj",
+          "shortId": "p(Landroid/accounts/Account;Ldiia;Ljava/util/List;Ldjar;)Z"
+        },
+        "newName": "uploadContactsAndCerts"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dojj",
+          "shortId": "q(Landroid/accounts/Account;Ljava/util/List;Ldjar;)Z"
+        },
+        "newName": "uploadSelfSenderCert"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dojj",
+          "shortId": "t(Landroid/accounts/Account;Ldjar;)V"
+        },
+        "newName": "updateDeviceName"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dojj",
+          "shortId": "u(Landroid/accounts/Account;Ldjar;)V"
+        },
+        "newName": "updateDeviceName2"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dojj",
+          "shortId": "z(Landroid/accounts/Account;Lhqxw;Lhqxk;Lhjvk;Ldjar;)Ldasb;"
+        },
+        "newName": "updateDevice"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dowu",
+          "shortId": "k(Landroid/content/Context;Landroid/accounts/Account;[Ljava/lang/String;)V"
+        },
+        "newName": "deleteCertificateBook"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "doxg",
+          "shortId": "b([B[BI)[B"
+        },
+        "newName": "HmacSHA256TillCertainLength"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "doxg",
+          "shortId": "b([B[BI)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 393216
+        },
+        "newName": "input"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "doxg",
+          "shortId": "b([B[BI)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 458752
+        },
+        "newName": "key"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "doxg",
+          "shortId": "b([B[BI)[B"
+        },
+        "codeRef": {
+          "attachType": "VAR",
+          "index": 524288
+        },
+        "newName": "targetLength"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "doxg",
+          "shortId": "c(I)[B"
+        },
+        "newName": "generateRandom2"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "doxg",
+          "shortId": "d(ILjava/security/SecureRandom;)[B"
+        },
+        "newName": "generateRandom"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "doxg",
+          "shortId": "e([B[B)[B"
+        },
+        "newName": "HmacSHA256"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "doxg",
+          "shortId": "f([BII)[B"
+        },
+        "newName": "arrayCopyFromTo"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "dozl",
+          "shortId": "e(Landroid/content/Context;)Ljava/lang/String;"
+        },
+        "newName": "getDeviceModelName"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "gvxu",
+          "shortId": "b([B)S"
+        },
+        "newName": "first2BytesToShort"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "gvxu",
+          "shortId": "c(BB)S"
+        },
+        "newName": "twoBytestoShort"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "gvxu",
+          "shortId": "d(S)[B"
+        },
+        "newName": "shortToTwoBytes"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "gxtt",
+          "shortId": "b(Ljava/lang/String;[B[B[BI)[B"
+        },
+        "newName": "shaToFixedLength"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "hqwk",
+          "shortId": "N()[B"
+        },
+        "newName": "toByteArray"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "hqwk",
+          "shortId": "d()I"
+        },
+        "newName": "size"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "hqwk",
+          "shortId": "q(III)I"
+        },
+        "newName": "checkIndexBounds"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "hqwk",
+          "shortId": "w([B)Lhqwk;"
+        },
+        "newName": "fromByteArray"
+      },
+      {
+        "nodeRef": {
+          "refType": "METHOD",
+          "declClass": "hqyc",
+          "shortId": "y(Lhqyc;[BIILhqxh;)Lhqyc;"
+        },
+        "newName": "parseFrom"
+      }
+    ]
+  },
+  "openTabs": [
+    {
+      "type": "class",
+      "tabPath": "com.google.android.gms.nearby.sharing.NearbySharingChimeraService",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "disj",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "doxx",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dmsp",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "ihsq",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "ihsw",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dmuu",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dnwu",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dmvx",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dmxa",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dmtv",
+      "subPath": "java",
+      "caret": 28236,
+      "view": {
+        "x": 0,
+        "y": 9744
+      },
+      "active": true,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dojj",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dmtn",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dasb",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dnhv",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dnhi",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dmrm",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dowu",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "digv",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dnec",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "diha",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "doiv",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "hjxh",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "hjzb",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "hpbq",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "hjqt",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "hpbo",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dmue",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dhkd",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "gpyc",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "hpbj",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dhke",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "hpbn",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dhjz",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dhjh",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dhhn",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dibt",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dhmd",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dhkw",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dnbg",
+      "subPath": "java",
+      "caret": 7353,
+      "view": {
+        "x": 0,
+        "y": 1842
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dmxy",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dmzf",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dnkk",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dmxq",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dnkq",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dnkr",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dnkw",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dnkh",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "com.google.android.gms.nearby.presence.identity.DiscoveryCredential",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dmxp",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dnkz",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dnlf",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dbbc",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dbak",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dbbb",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dfjm",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dgbh",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dbtb",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dbjg",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dbja",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dnnr",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dnds",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dbai",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dfow",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "com.google.android.gms.nearby.internal.connection.StartAdvertisingParams",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "ioau",
+      "subPath": "java",
+      "caret": 2703,
+      "view": {
+        "x": 0,
+        "y": 1263
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "invh",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dnkx",
+      "subPath": "java",
+      "caret": 0,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dnbm",
+      "subPath": "java",
+      "caret": 10525,
+      "view": {
+        "x": 109,
+        "y": 3095
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    },
+    {
+      "type": "class",
+      "tabPath": "dmtp",
+      "subPath": "java",
+      "caret": 175,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": false,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    }
+  ],
+  "enableLiveReload": false,
+  "searchResourcesFilter": "$TEXT",
+  "searchResourcesSizeLimit": 0,
+  "pluginOptions": {}
+}
