@@ -51,6 +51,7 @@ class FakeNearbyShareCertificateManager : public NearbyShareCertificateManager {
   class Factory : public NearbyShareCertificateManagerImpl::Factory {
    public:
     Factory();
+    explicit Factory(std::string certificate_json_path);
     ~Factory() override;
 
     // Returns all FakeNearbyShareCertificateManager instances created by
@@ -68,6 +69,7 @@ class FakeNearbyShareCertificateManager : public NearbyShareCertificateManager {
         nearby::sharing::api::IdentityRpcClient* identity_client) override;
 
     std::vector<FakeNearbyShareCertificateManager*> instances_;
+    std::string certificate_json_path_;
   };
 
   struct GetDecryptedPublicCertificateCall {
@@ -90,6 +92,7 @@ class FakeNearbyShareCertificateManager : public NearbyShareCertificateManager {
   };
 
   FakeNearbyShareCertificateManager();
+  explicit FakeNearbyShareCertificateManager(std::string certificate_json_path);
   ~FakeNearbyShareCertificateManager() override;
 
   // NearbyShareCertificateManager:
@@ -126,6 +129,8 @@ class FakeNearbyShareCertificateManager : public NearbyShareCertificateManager {
   }
 
  private:
+  bool LoadCertificateFromJson(const std::string& certificate_json_path);
+
   // NearbyShareCertificateManager:
   void OnStartScheduledTasks() override {}
   void OnStopScheduledTasks() override {}
@@ -140,6 +145,11 @@ class FakeNearbyShareCertificateManager : public NearbyShareCertificateManager {
   std::vector<GetDecryptedPublicCertificateCall>
       get_decrypted_public_certificate_calls_;
   std::vector<uint8_t> next_salt_;
+  std::vector<uint8_t> identity_key_;
+  std::vector<uint8_t> secret_key_;
+  std::vector<uint8_t> metadata_key_;
+  int64_t validity_hours_ = 72;
+  bool certificate_valid_ = false;
 };
 
 }  // namespace sharing

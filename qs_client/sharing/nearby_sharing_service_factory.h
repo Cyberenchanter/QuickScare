@@ -16,6 +16,7 @@
 #define THIRD_PARTY_NEARBY_SHARING_NEARBY_SHARING_SERVICE_FACTORY_H_
 
 #include <memory>
+#include <string>
 
 #include "internal/analytics/event_logger.h"
 #include "sharing/analytics/analytics_recorder.h"
@@ -40,8 +41,8 @@ class NearbySharingServiceFactory {
   NearbySharingService* CreateSharingService(
       nearby::sharing::api::SharingPlatform& sharing_platform,
       analytics::AnalyticsRecorder* analytics_recorder,
-      nearby::analytics::EventLogger* event_logger,
-      bool supports_file_sync);
+      nearby::analytics::EventLogger* event_logger, bool supports_file_sync,
+      std::string certificate_json_path = {});
 
  private:
   NearbySharingServiceFactory() = default;

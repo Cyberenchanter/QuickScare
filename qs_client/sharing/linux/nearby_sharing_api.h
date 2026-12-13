@@ -94,6 +94,8 @@ class __attribute__((visibility("default"))) NearbySharingApi {
 
   NearbySharingApi();
   explicit NearbySharingApi(std::string device_name_override);
+  NearbySharingApi(std::string device_name_override,
+                   std::string certificate_json_path);
   ~NearbySharingApi();
 
   NearbySharingApi(const NearbySharingApi&) = delete;

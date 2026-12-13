@@ -2,6 +2,7 @@
 //
 // Usage:
 //   sender [path_to_payload] [-n spoofed_file_name] [-d device_name_overwrite]
+//          [-c certificate_json]
 
 #include "sharing/linux/nearby_sharing_api.h"
 
@@ -33,6 +34,7 @@ struct Options {
   std::string payload_path;
   std::string spoofed_file_name = kDefaultSpoofedFileName;
   std::string device_name;
+  std::string certificate_json_path;
   bool has_device_name_override = false;
 };
 
@@ -47,7 +49,7 @@ static void OnSignal(int /*signum*/) {
 static void PrintUsage(const char* program) {
   std::cerr << "Usage: " << program
             << " [path_to_payload] [-n spoofed_file_name]"
-               " [-d device_name_overwrite]\n";
+               " [-d device_name_overwrite] [-c certificate_json]\n";
 }
 
 static bool ParseArgs(int argc, char* argv[], Options* options) {
@@ -77,6 +79,20 @@ static bool ParseArgs(int argc, char* argv[], Options* options) {
       }
       options->device_name = argv[i];
       options->has_device_name_override = true;
+      continue;
+    }
+
+    if (arg == "-c") {
+      if (++i >= argc) {
+        std::cerr << "Missing value for -c\n";
+        PrintUsage(argv[0]);
+        return false;
+      }
+      options->certificate_json_path = argv[i];
+      if (options->certificate_json_path.empty()) {
+        std::cerr << "Certificate JSON path cannot be empty\n";
+        return false;
+      }
       continue;
     }
 
@@ -140,13 +156,15 @@ static bool IsTerminalTransferStatus(
 }
 
 static NearbySharingApi CreateApi(const Options& options) {
-  if (options.has_device_name_override) {
-    return NearbySharingApi(options.device_name);
+  if (options.has_device_name_override ||
+      !options.certificate_json_path.empty()) {
+    return NearbySharingApi(options.device_name,
+                            options.certificate_json_path);
   }
   return NearbySharingApi();
 }
 
-static bool ResolvePayloadPath(const std::string& path, std::string* resolved) {
+static bool ResolveInputPath(const std::string& path, std::string* resolved) {
   std::error_code error;
   std::filesystem::path input_path(path);
   std::filesystem::path resolved_path;
@@ -161,7 +179,7 @@ static bool ResolvePayloadPath(const std::string& path, std::string* resolved) {
   }
 
   if (error) {
-    std::cerr << "[poc] Failed to resolve payload path: " << error.message()
+    std::cerr << "[poc] Failed to resolve input path: " << error.message()
               << "\n";
     return false;
   }
@@ -175,6 +193,11 @@ int main(int argc, char* argv[]) {
   if (!ParseArgs(argc, argv, &options)) {
     return 1;
   }
+  if (!options.certificate_json_path.empty() &&
+      !ResolveInputPath(options.certificate_json_path,
+                        &options.certificate_json_path)) {
+    return 1;
+  }
 
   std::cout << "[poc] Payload: "
             << options.payload_path << "\n"
@@ -182,6 +205,11 @@ int main(int argc, char* argv[]) {
             << "[poc] Device name: "
             << (options.has_device_name_override ? options.device_name
                                                  : "<certificate default>")
+            << "\n"
+            << "[poc] Certificate JSON: "
+            << (options.certificate_json_path.empty()
+                    ? "<built-in default>"
+                    : options.certificate_json_path)
             << "\n\n";
 
   NearbySharingApi api = CreateApi(options);
@@ -305,7 +333,7 @@ int main(int argc, char* argv[]) {
               << ")\n";
 
     std::string real_path = options.payload_path;
-    if (!ResolvePayloadPath(real_path, &real_path)) {
+    if (!ResolveInputPath(real_path, &real_path)) {
       g_running.store(false, std::memory_order_relaxed);
       return;
     }

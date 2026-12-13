@@ -241,7 +241,8 @@ NearbySharingServiceImpl::NearbySharingServiceImpl(
     nearby::sharing::api::SharingRpcClient* absl_nonnull nearby_share_client,
     std::unique_ptr<NearbyConnectionsManager> nearby_connections_manager,
     std::unique_ptr<NearbyShareContactManager> contact_manager,
-    analytics::AnalyticsRecorder* analytics_recorder, bool supports_file_sync)
+    analytics::AnalyticsRecorder* analytics_recorder, bool supports_file_sync,
+    std::string certificate_json_path)
     : service_thread_(std::move(service_thread)),
       context_(context),
       device_info_(sharing_platform.GetDeviceInfo()),
@@ -282,7 +283,8 @@ NearbySharingServiceImpl::NearbySharingServiceImpl(
   FilePath profile_path =
       device_info_.GetAppDataPath().append(FilePath(kProfileRelativePath));
 
-  auto fake_factory = std::make_unique<FakeNearbyShareCertificateManager::Factory>();
+  auto fake_factory = std::make_unique<FakeNearbyShareCertificateManager::Factory>(
+      std::move(certificate_json_path));
   NearbyShareCertificateManagerImpl::Factory::SetFactoryForTesting(fake_factory.get());
   certificate_manager_ = NearbyShareCertificateManagerImpl::Factory::Create(
       context_, sharing_platform, local_device_data_manager_.get(),

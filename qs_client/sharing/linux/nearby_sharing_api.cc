@@ -205,20 +205,14 @@ std::string GenerateQrCodeUrl() {
 class NearbySharingApi::Impl : public nearby::sharing::ShareTargetDiscoveredCallback,
                                public nearby::sharing::TransferUpdateCallback {
  public:
-  Impl()
-      : analytics_recorder(0, nullptr),
-        platform(),
-        service(NearbySharingServiceFactory::GetInstance()->CreateSharingService(
-            platform, &analytics_recorder, /*event_logger=*/nullptr,
-            /*supports_file_sync=*/false)) {}
-
-  explicit Impl(std::string device_name_override)
+  Impl(std::string device_name_override = {},
+       std::string certificate_json_path = {})
       : analytics_recorder(0, nullptr),
         device_name_override(device_name_override),
         platform(device_name_override),
         service(NearbySharingServiceFactory::GetInstance()->CreateSharingService(
             platform, &analytics_recorder, /*event_logger=*/nullptr,
-            /*supports_file_sync=*/false)) {
+            /*supports_file_sync=*/false, std::move(certificate_json_path))) {
     if (service != nullptr && !device_name_override.empty() &&
         service->GetLocalDeviceDataManager() != nullptr) {
       service->GetLocalDeviceDataManager()->SetDeviceName(device_name_override);
@@ -328,15 +322,18 @@ class NearbySharingApi::Impl : public nearby::sharing::ShareTargetDiscoveredCall
   NearbySharingApi::Listener listener;
 };
 
-NearbySharingApi::NearbySharingApi() {
-  EnableBleL2capDefaults();
-  impl_ = std::make_unique<Impl>();
-}
+NearbySharingApi::NearbySharingApi()
+    : NearbySharingApi(std::string(), std::string()) {}
 
 NearbySharingApi::NearbySharingApi(std::string device_name_override)
+    : NearbySharingApi(std::move(device_name_override), std::string()) {}
+
+NearbySharingApi::NearbySharingApi(std::string device_name_override,
+                                   std::string certificate_json_path)
     : impl_(nullptr) {
   EnableBleL2capDefaults();
-  impl_ = std::make_unique<Impl>(std::move(device_name_override));
+  impl_ = std::make_unique<Impl>(std::move(device_name_override),
+                                 std::move(certificate_json_path));
 }
 
 NearbySharingApi::~NearbySharingApi() = default;

@@ -114,8 +114,8 @@ class NearbySharingServiceImpl
       nearby::sharing::api::SharingRpcClient* absl_nonnull nearby_share_client,
       std::unique_ptr<NearbyConnectionsManager> nearby_connections_manager,
       std::unique_ptr<NearbyShareContactManager> contact_manager,
-      analytics::AnalyticsRecorder* analytics_recorder,
-      bool supports_file_sync);
+      analytics::AnalyticsRecorder* analytics_recorder, bool supports_file_sync,
+      std::string certificate_json_path = {});
   ~NearbySharingServiceImpl() override;
 
   // NearbySharingService
