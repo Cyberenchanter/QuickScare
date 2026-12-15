@@ -37,11 +37,11 @@ am force-stop com.google.android.gms
 - Connect your device.
 
 ```sh
-python mitm_listPublicCert.py <hex_output>
+python mitm_listPublicCert.py [device_id]
 ```
 
 - Open QuickShare, enter sender mode, and wait for the script output.
-- Parse and decrypt the captured response with the [`protocol_re`](../protocol_re/) scripts.
+- The script saves the listPublicCert response as `dump.hex` in a new directory, then parses the certificates and decrypts the identities.
 
 ## Inject forged certificates via UpdateDevice
 

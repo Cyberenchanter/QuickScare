@@ -161,7 +161,7 @@ def scan_and_update_directory(target_dir):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python scan_and_decrypt.py <directory_path>")
+        print("Usage: python decrypt_MetadataFields.py <directory_path>")
         sys.exit(1)
     
     scan_and_update_directory(sys.argv[1])

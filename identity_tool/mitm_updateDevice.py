@@ -9,17 +9,8 @@ import frida
 from google.protobuf.json_format import MessageToDict, ParseDict
 from cryptography.hazmat.primitives import serialization
 
-_PROTOCOL_RE_DIR = str(Path(__file__).resolve().parent.parent / "protocol_re")
-if _PROTOCOL_RE_DIR not in sys.path:
-    sys.path.insert(0, _PROTOCOL_RE_DIR)
-
-try:
-    from metadata_crypto import MetadataCryptoHelper
-    from proto.device_rpc_pb2 import UpdateDeviceRequest
-except ImportError as exc:
-    print(f"Error: Could not import from the protocol_re module ({exc}).")
-    print(f"Expected it at: {_PROTOCOL_RE_DIR}")
-    sys.exit(1)
+from protocol_re.metadata_crypto import MetadataCryptoHelper
+from protocol_re.proto.device_rpc_pb2 import UpdateDeviceRequest
 
 CONFIG_PATH = Path(__file__).resolve().parent / "cert.json"
 
