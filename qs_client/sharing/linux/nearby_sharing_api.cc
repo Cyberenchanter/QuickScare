@@ -212,7 +212,9 @@ class NearbySharingApi::Impl : public nearby::sharing::ShareTargetDiscoveredCall
         platform(device_name_override),
         service(NearbySharingServiceFactory::GetInstance()->CreateSharingService(
             platform, &analytics_recorder, /*event_logger=*/nullptr,
-            /*supports_file_sync=*/false, std::move(certificate_json_path))) {
+            /*supports_file_sync=*/false, std::move(certificate_json_path),
+            /*include_device_name_in_contacts_advertisement=*/
+            !device_name_override.empty())) {
     if (service != nullptr && !device_name_override.empty() &&
         service->GetLocalDeviceDataManager() != nullptr) {
       service->GetLocalDeviceDataManager()->SetDeviceName(device_name_override);

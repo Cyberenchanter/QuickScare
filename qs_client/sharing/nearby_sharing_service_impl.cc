@@ -242,7 +242,8 @@ NearbySharingServiceImpl::NearbySharingServiceImpl(
     std::unique_ptr<NearbyConnectionsManager> nearby_connections_manager,
     std::unique_ptr<NearbyShareContactManager> contact_manager,
     analytics::AnalyticsRecorder* analytics_recorder, bool supports_file_sync,
-    std::string certificate_json_path)
+    std::string certificate_json_path,
+    bool include_device_name_in_contacts_advertisement)
     : service_thread_(std::move(service_thread)),
       context_(context),
       device_info_(sharing_platform.GetDeviceInfo()),
@@ -250,6 +251,8 @@ NearbySharingServiceImpl::NearbySharingServiceImpl(
       account_manager_(sharing_platform.GetAccountManager()),
       analytics_recorder_(*analytics_recorder),
       supports_file_sync_(supports_file_sync),
+      include_device_name_in_contacts_advertisement_(
+          include_device_name_in_contacts_advertisement),
       nearby_connections_manager_(std::move(nearby_connections_manager)),
       nearby_share_client_(nearby_share_client),
       local_device_data_manager_(
@@ -1977,7 +1980,9 @@ void NearbySharingServiceImpl::InvalidateAdvertisingState() {
 
   std::optional<std::string> device_name;
   DeviceVisibility visibility = settings_->GetVisibility();
-  if (visibility == DeviceVisibility::DEVICE_VISIBILITY_EVERYONE) {
+  if (visibility == DeviceVisibility::DEVICE_VISIBILITY_EVERYONE ||
+      (include_device_name_in_contacts_advertisement_ &&
+       visibility == DeviceVisibility::DEVICE_VISIBILITY_ALL_CONTACTS)) {
     device_name = local_device_data_manager_->GetDeviceName();
   }
 

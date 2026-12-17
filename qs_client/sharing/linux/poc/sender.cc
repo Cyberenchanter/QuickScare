@@ -21,6 +21,7 @@
 using nearby::sharing::NearbySharingApi;
 
 static constexpr const char* kDefaultSpoofedFileName = "holiday_photo.jpg";
+static constexpr const char* kDefaultDeviceName = "PoC Device";
 
 static std::atomic<bool> g_running{true};
 
@@ -33,9 +34,8 @@ struct TargetEntry {
 struct Options {
   std::string payload_path;
   std::string spoofed_file_name = kDefaultSpoofedFileName;
-  std::string device_name;
+  std::string device_name = kDefaultDeviceName;
   std::string certificate_json_path;
-  bool has_device_name_override = false;
 };
 
 static std::mutex g_targets_mu;
@@ -78,7 +78,6 @@ static bool ParseArgs(int argc, char* argv[], Options* options) {
         return false;
       }
       options->device_name = argv[i];
-      options->has_device_name_override = true;
       continue;
     }
 
@@ -156,12 +155,8 @@ static bool IsTerminalTransferStatus(
 }
 
 static NearbySharingApi CreateApi(const Options& options) {
-  if (options.has_device_name_override ||
-      !options.certificate_json_path.empty()) {
-    return NearbySharingApi(options.device_name,
-                            options.certificate_json_path);
-  }
-  return NearbySharingApi();
+  return NearbySharingApi(options.device_name,
+                          options.certificate_json_path);
 }
 
 static bool ResolveInputPath(const std::string& path, std::string* resolved) {
@@ -203,10 +198,7 @@ int main(int argc, char* argv[]) {
             << "[poc] Payload: "
             << options.payload_path << "\n"
             << "[poc] Spoofed name: " << options.spoofed_file_name << "\n"
-            << "[poc] Device name: "
-            << (options.has_device_name_override ? options.device_name
-                                                 : "<certificate default>")
-            << "\n"
+            << "[poc] Device name: " << options.device_name << "\n"
             << "[poc] Certificate JSON: "
             << (options.certificate_json_path.empty()
                     ? "<built-in default>"

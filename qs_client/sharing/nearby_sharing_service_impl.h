@@ -115,7 +115,8 @@ class NearbySharingServiceImpl
       std::unique_ptr<NearbyConnectionsManager> nearby_connections_manager,
       std::unique_ptr<NearbyShareContactManager> contact_manager,
       analytics::AnalyticsRecorder* analytics_recorder, bool supports_file_sync,
-      std::string certificate_json_path = {});
+      std::string certificate_json_path = {},
+      bool include_device_name_in_contacts_advertisement = false);
   ~NearbySharingServiceImpl() override;
 
   // NearbySharingService
@@ -421,6 +422,8 @@ class NearbySharingServiceImpl
   analytics::AnalyticsRecorder& analytics_recorder_;
   // Whether the device supports file sync extension.
   const bool supports_file_sync_;
+  // Whether to include the local device name in ALL_CONTACTS advertisements.
+  const bool include_device_name_in_contacts_advertisement_;
 
   std::unique_ptr<NearbyConnectionsManager> nearby_connections_manager_;
   nearby::sharing::api::SharingRpcClient* absl_nonnull const

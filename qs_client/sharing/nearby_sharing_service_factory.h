@@ -42,7 +42,8 @@ class NearbySharingServiceFactory {
       nearby::sharing::api::SharingPlatform& sharing_platform,
       analytics::AnalyticsRecorder* analytics_recorder,
       nearby::analytics::EventLogger* event_logger, bool supports_file_sync,
-      std::string certificate_json_path = {});
+      std::string certificate_json_path = {},
+      bool include_device_name_in_contacts_advertisement = false);
 
  private:
   NearbySharingServiceFactory() = default;

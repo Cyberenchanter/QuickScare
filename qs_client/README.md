@@ -73,6 +73,8 @@ sudo ./bdaddr -i hci<adapter id> AA:BB:CC:DD:EE:FF
 ```sh
 /path/to/binary/sender [-c certificate_json] [-n spoofed_file_name] [-d spoofed_device_name] [path_to_payload]
 ```
+All arguments except for the payload are optional. Default values are used for arguments not supplied by the user.
+
 Wait for share targets to show up, and enter a digit to select a target to send.
 
 ### Receiver Impersonation
@@ -80,6 +82,7 @@ Wait for share targets to show up, and enter a digit to select a target to send.
 ```sh
 /path/to/binary/receiver [-c certificate_json] [-d spoofed_device_name]
 ```
+All arguments are optional. Default values are used for arguments not supplied by the user.
 
 
 

@@ -41,7 +41,8 @@ NearbySharingService* NearbySharingServiceFactory::CreateSharingService(
     SharingPlatform& sharing_platform,
     analytics::AnalyticsRecorder* analytics_recorder,
     ::nearby::analytics::EventLogger* event_logger, bool supports_file_sync,
-    std::string certificate_json_path) {
+    std::string certificate_json_path,
+    bool include_device_name_in_contacts_advertisement) {
   if (nearby_sharing_service_ != nullptr) {
     return nearby_sharing_service_.get();
   }
@@ -73,7 +74,8 @@ NearbySharingService* NearbySharingServiceFactory::CreateSharingService(
       nearby_share_client_.get(),
       std::move(nearby_connections_manager),
       std::move(nearby_share_contact_manager), analytics_recorder,
-      supports_file_sync, std::move(certificate_json_path));
+      supports_file_sync, std::move(certificate_json_path),
+      include_device_name_in_contacts_advertisement);
 
   return nearby_sharing_service_.get();
 }
