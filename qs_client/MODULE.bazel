@@ -45,10 +45,12 @@ use_repo(crate, "crate_index")
 
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
-http_archive(
-    name = "com_google_ukey2",
-    strip_prefix = "ukey2-master",
-    urls = ["https://github.com/google/ukey2/archive/master.zip"],
+bazel_dep(name = "ukey2", repo_name = "com_google_ukey2")
+
+git_override(
+    module_name = "ukey2",
+    remote = "https://github.com/google/ukey2.git",
+    commit = "428e5c534a0fbd45fcfa1914f402b7cfd5c872f5",
 )
 
 http_archive(

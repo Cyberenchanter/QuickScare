@@ -48,8 +48,8 @@ static void OnSignal(int /*signum*/) {
 
 static void PrintUsage(const char* program) {
   std::cerr << "Usage: " << program
-            << " [path_to_payload] [-n spoofed_file_name]"
-               " [-d device_name_overwrite] [-c certificate_json]\n";
+            << " [-c certificate_json] [-n spoofed_file_name]"
+               " [-d spoofed_device_name] [path_to_payload]\n";
 }
 
 static bool ParseArgs(int argc, char* argv[], Options* options) {
@@ -199,7 +199,8 @@ int main(int argc, char* argv[]) {
     return 1;
   }
 
-  std::cout << "[poc] Payload: "
+  std::cout << "[poc] Sender Impersonation" << "\n"
+            << "[poc] Payload: "
             << options.payload_path << "\n"
             << "[poc] Spoofed name: " << options.spoofed_file_name << "\n"
             << "[poc] Device name: "
