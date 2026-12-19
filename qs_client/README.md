@@ -57,6 +57,9 @@ sudo chmod +x /usr/local/bin/bazel
 bazel build //sharing/linux/poc:sender
 bazel build //sharing/linux/poc:receiver
 ```
+
+Binaries can be located at ``bazel-bin/sharing/linux/poc/``.
+
 ## Usage
 ### Prepare the identity certificate
 Follow instructions in [`identity_tool/`](../identity_tool/) to prepare a **cert.json** file whose keys have been synced to the victim device.
