@@ -22,7 +22,6 @@ static void OnSignal(int /*signum*/) {
 struct Options {
   std::string device_name;
   std::string certificate_json_path;
-  bool has_device_name_override = false;
 };
 
 
@@ -47,7 +46,6 @@ static bool ParseArgs(int argc, char* argv[], Options* options) {
         return false;
       }
       options->device_name = argv[i];
-      options->has_device_name_override = true;
       continue;
     }
 
@@ -104,14 +102,6 @@ static bool IsTerminalTransferStatus(
          status == NearbySharingApi::TransferStatus::kTimedOut;
 }
 
-static NearbySharingApi CreateApi(const Options& options) {
-  if (options.has_device_name_override ||
-      !options.certificate_json_path.empty()) {
-    return NearbySharingApi(options.device_name,
-                            options.certificate_json_path);
-  }
-  return NearbySharingApi();
-}
 
 static bool ResolveInputPath(const std::string& path, std::string* resolved) {
   std::error_code error;
@@ -150,7 +140,7 @@ int main(int argc, char* argv[]) {
 
   std::cout << "[poc] Receiver Impersonation" << "\n"
             << "[poc] Device name: "
-            << (options.has_device_name_override ? options.device_name
+            << (options.device_name.empty() ? options.device_name
                                                  : "<certificate default>")
             << "\n"
             << "[poc] Certificate JSON: "
@@ -159,7 +149,7 @@ int main(int argc, char* argv[]) {
                     : options.certificate_json_path)
             << "\n\n";
 
-  NearbySharingApi api = CreateApi(options);
+  NearbySharingApi api = NearbySharingApi(options.device_name, options.certificate_json_path);
   NearbySharingApi::Listener listener;
 
   listener.target_discovered_cb =

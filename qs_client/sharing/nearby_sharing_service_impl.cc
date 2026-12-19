@@ -747,9 +747,12 @@ void NearbySharingServiceImpl::SendAttachments(
           }
         }
         // Outgoing connections always announces with contacts visibility.
+        std::optional<std::string> device_name;
+        if (include_device_name_in_contacts_advertisement_) {
+          device_name = local_device_data_manager_->GetDeviceName();
+        }
         std::optional<std::vector<uint8_t>> endpoint_info =
-            CreateEndpointInfo(DeviceVisibility::DEVICE_VISIBILITY_ALL_CONTACTS,
-                               local_device_data_manager_->GetDeviceName());
+            CreateEndpointInfo(DeviceVisibility::DEVICE_VISIBILITY_ALL_CONTACTS, device_name);
         if (!endpoint_info) {
           LOG(WARNING) << "Could not create local endpoint info.";
           std::move(status_codes_callback)(StatusCodes::kError);
@@ -1980,9 +1983,7 @@ void NearbySharingServiceImpl::InvalidateAdvertisingState() {
 
   std::optional<std::string> device_name;
   DeviceVisibility visibility = settings_->GetVisibility();
-  if (visibility == DeviceVisibility::DEVICE_VISIBILITY_EVERYONE ||
-      (include_device_name_in_contacts_advertisement_ &&
-       visibility == DeviceVisibility::DEVICE_VISIBILITY_ALL_CONTACTS)) {
+  if (include_device_name_in_contacts_advertisement_) {
     device_name = local_device_data_manager_->GetDeviceName();
   }
 

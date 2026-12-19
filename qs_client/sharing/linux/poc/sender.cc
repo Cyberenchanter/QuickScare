@@ -21,7 +21,7 @@
 using nearby::sharing::NearbySharingApi;
 
 static constexpr const char* kDefaultSpoofedFileName = "holiday_photo.jpg";
-static constexpr const char* kDefaultDeviceName = "PoC Device";
+// static constexpr const char* kDefaultDeviceName = "PoC Device";
 
 static std::atomic<bool> g_running{true};
 
@@ -34,7 +34,7 @@ struct TargetEntry {
 struct Options {
   std::string payload_path;
   std::string spoofed_file_name = kDefaultSpoofedFileName;
-  std::string device_name = kDefaultDeviceName;
+  std::string device_name;
   std::string certificate_json_path;
 };
 
@@ -154,11 +154,6 @@ static bool IsTerminalTransferStatus(
          status == NearbySharingApi::TransferStatus::kTimedOut;
 }
 
-static NearbySharingApi CreateApi(const Options& options) {
-  return NearbySharingApi(options.device_name,
-                          options.certificate_json_path);
-}
-
 static bool ResolveInputPath(const std::string& path, std::string* resolved) {
   std::error_code error;
   std::filesystem::path input_path(path);
@@ -205,7 +200,7 @@ int main(int argc, char* argv[]) {
                     : options.certificate_json_path)
             << "\n\n";
 
-  NearbySharingApi api = CreateApi(options);
+  NearbySharingApi api = NearbySharingApi(options.device_name, options.certificate_json_path);
   NearbySharingApi::Listener listener;
 
   listener.target_discovered_cb =

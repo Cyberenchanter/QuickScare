@@ -290,11 +290,11 @@ class LinuxAccountManager final : public AccountManager {
   std::optional<Account> GetCurrentAccount() override
   {
     Account dummy("0",
-      "Alexander",
+      "PoC",
       "",
-      "Alexander",
+      "PoC",
       "",
-      "se@cpphut.com");
+      "test@test.com");
     return dummy;
     //return std::nullopt;
   }
