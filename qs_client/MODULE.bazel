@@ -3,7 +3,7 @@ bazel_dep(name = "rules_apple", version = "4.3.3")
 bazel_dep(name = "rules_cc", version = "0.2.16")
 bazel_dep(name = "rules_rust", version = "0.68.1")
 bazel_dep(name = "bazel_skylib", version = "1.9.0")
-bazel_dep(name = "abseil-cpp", version = "20260107.0", repo_name = "com_google_absl")
+bazel_dep(name = "abseil-cpp", version = "20260107.1", repo_name = "com_google_absl")
 
 # version of prebuilt protoc in com_github_protobuf_prebuilt must match this.
 bazel_dep(name = "protobuf", version = "33.4", repo_name = "com_google_protobuf")
@@ -152,4 +152,19 @@ cc_library(
     linkopts = ["-lsystemd"],
 )
 """,
+)
+
+single_version_override(
+    module_name = "googletest",
+    version = "1.17.0.bcr.2",
+)
+
+single_version_override(
+    module_name = "abseil-cpp",
+    version = "20260107.1",
+)
+
+single_version_override(
+    module_name = "protobuf",
+    version = "33.4",
 )

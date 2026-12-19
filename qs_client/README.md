@@ -43,13 +43,13 @@ sudo pacman -S base-devel
 
 Install Bazelisk:
 ```sh
-case "$(uname -m)" in
+case "$(uname -m)" in 
   x86_64|amd64)  ARCH=amd64 ;;
   aarch64|arm64) ARCH=arm64 ;;
   *) echo "Unsupported architecture: $(uname -m)" >&2; false ;;
 esac && \
 sudo curl -fL -o /usr/local/bin/bazel \
-  "https://github.com/bazelbuild/bazelisk/releases/v1.31.0/download/bazelisk-linux-${ARCH}" && \
+  "https://github.com/bazelbuild/bazelisk/releases/download/v1.31.0/bazelisk-linux-${ARCH}" && \
 sudo chmod +x /usr/local/bin/bazel
 ```
 ### Building PoCs
